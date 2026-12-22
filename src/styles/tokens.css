@@ -21,7 +21,7 @@
   --muted: #52525b;
   --line: #d4d4d8;
   --control: #71717a;
-  --link: #0e6e4b;
+  --link: #b91c1c;
 }
 
 :root[data-view='console'] {
@@ -36,11 +36,13 @@
   --soft: #d4d4d8;
   --muted: #a1a1aa;
   /* The two accents. Change these to re-theme the whole console. */
-  --accent: #4ade80;
-  --accent-2: #22d3ee;
-  --accent-tint: #0b1a10;
-  --accent-2-tint: #0b2026;
+  --accent: #ff3b3b;
+  --accent-2: #ff6b6b;
+  --accent-tint: #160b0c;
+  --accent-2-tint: #27161a;
+  --glitch: #38bdf8;
   --ok: #4ade80;
+  --ok-tint: #0b1a10;
   --gold: #facc15;
   --gold-tint: #1c1a0b;
   --link: var(--accent-2);

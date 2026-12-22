@@ -217,7 +217,7 @@
 .achievements h2 { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
 .achievements ul { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; }
 .achievements li { padding: 6px 10px; border: 1px solid var(--control); border-radius: 6px; color: var(--muted); }
-.achievements .is-earned { border-color: var(--ok); background: var(--accent-tint); color: var(--ok); }
+.achievements .is-earned { border-color: var(--ok); background: var(--ok-tint); color: var(--ok); }
 
 .toast-area { position: fixed; right: 16px; bottom: 16px; left: 16px; z-index: 6; display: flex; justify-content: flex-end; pointer-events: none; }
 .toast { padding: 12px 16px; border: 1px solid var(--gold); border-radius: 8px; background: var(--gold-tint); color: var(--text); font-size: 0.8125rem; }
@@ -240,8 +240,8 @@
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes glitch {
   0%, 92%, 100% { text-shadow: none; }
-  93% { text-shadow: 2px 0 var(--accent), -2px 0 var(--accent-2); }
-  96% { text-shadow: -2px 0 var(--accent), 2px 0 var(--accent-2); }
+  93% { text-shadow: 2px 0 var(--accent), -2px 0 var(--glitch); }
+  96% { text-shadow: -2px 0 var(--accent), 2px 0 var(--glitch); }
 }
 
 @media (forced-colors: active) {
