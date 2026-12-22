@@ -20,7 +20,7 @@ export function plainView({ profile, missions, quests, arsenal, badges, config }
   return h('main', { id: 'plain', class: 'plain', tabindex: '-1' },
     h('div', { class: 'plain-tools js-only' },
       h('button', { type: 'button', id: 'print' }, ui.print),
-      h('button', { type: 'button', id: 'open-console' }, ui.game)),
+      h('button', { type: 'button', id: 'open-console' }, ui.console)),
     h('header', null,
       h('h1', null, profile.fullName),
       h('p', { class: 'headline' }, profile.headline),
