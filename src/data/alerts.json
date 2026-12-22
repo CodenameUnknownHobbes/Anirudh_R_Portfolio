@@ -1,0 +1,100 @@
+{
+  "notice": "Simulated. These are example alerts written for this page, not output from a live system.",
+  "feed": [
+    { "kind": "FIM change", "source": "Wazuh", "rule": "550", "level": 7, "host": "macos-01", "text": "Integrity checksum changed: /etc/hosts" },
+    { "kind": "IDS signature", "source": "Suricata", "rule": "86601", "level": 3, "host": "macos-02", "text": "Possible port scan from 192.0.2.44" },
+    { "kind": "Suspicious process", "source": "osquery", "level": 10, "host": "macos-01", "text": "Process running from /private/tmp with a deleted binary" },
+    { "kind": "FIM change", "source": "Wazuh", "rule": "554", "level": 5, "host": "macos-02", "text": "File added: ~/Downloads/invoice.dmg" },
+    { "kind": "Enrichment", "source": "VirusTotal", "rule": "87105", "level": 12, "host": "macos-02", "text": "invoice.dmg flagged by several engines" },
+    { "kind": "IDS signature", "source": "Suricata", "rule": "86601", "level": 3, "host": "macos-01", "text": "DNS query for a known test domain: malware.example" },
+    { "kind": "Suspicious process", "source": "osquery", "level": 9, "host": "macos-02", "text": "Shell spawned by a document viewer" }
+  ],
+  "eggAlert": { "kind": "Privilege use", "source": "Wazuh", "rule": "5402", "level": 3, "host": "soc-console", "text": "Successful sudo to ROOT executed by guest" },
+  "choices": [
+    { "id": "escalate", "label": "Escalate" },
+    { "id": "investigate", "label": "Investigate" },
+    { "id": "close", "label": "Close" }
+  ],
+  "triage": [
+    {
+      "id": "fim",
+      "title": "Forty file changes in one minute",
+      "source": "Wazuh FIM",
+      "host": "macos-01",
+      "level": 7,
+      "evidence": [
+        "40 checksum changes under ~/Library/Caches/",
+        "Every change comes from the signed system updater",
+        "Same pattern every Tuesday at 09:00"
+      ],
+      "answer": "close",
+      "feedback": {
+        "close": "Right. A signed updater on a known schedule is expected behaviour. Close it, then tune the rule so it stops filling the queue.",
+        "investigate": "Reasonable, but the evidence already explains it: signed updater, known schedule. Close it and tune the rule.",
+        "escalate": "Too far. Escalating routine updater activity costs the next tier time. Close it and tune the rule."
+      },
+      "attack": { "id": "T1565.001", "name": "Stored Data Manipulation", "note": "what FIM is there to catch when a change has no explanation" },
+      "skill": { "name": "FIM tuning", "text": "In my Home SOC Lab I fixed a file integrity monitoring malfunction and tuned FIM to cut alert noise." }
+    },
+    {
+      "id": "launchagent",
+      "title": "New LaunchAgent runs a script from /tmp",
+      "source": "osquery + Wazuh",
+      "host": "macos-02",
+      "level": 12,
+      "evidence": [
+        "New file: ~/Library/LaunchAgents/com.update.helper.plist",
+        "It runs /private/tmp/.u.sh at every login",
+        "The script is unsigned and calls out to 203.0.113.9"
+      ],
+      "answer": "escalate",
+      "feedback": {
+        "escalate": "Right. Persistence, an unsigned script and an outbound connection together are enough. Escalate and contain the host.",
+        "investigate": "Close, but the evidence is already strong. Persistence plus an outbound connection should be escalated while you keep digging.",
+        "close": "Risky. This is how malware survives a reboot on macOS. Escalate it."
+      },
+      "attack": { "id": "T1543.001", "name": "Launch Agent", "note": "persistence, alongside T1059.004 Unix Shell" },
+      "skill": { "name": "MITRE ATT&CK mapping", "text": "I use MITRE ATT&CK as a framework, and my lab watches macOS endpoints with osquery and Wazuh agents." }
+    },
+    {
+      "id": "sqli",
+      "title": "SQL injection pattern on a login form",
+      "source": "Suricata IDS",
+      "host": "web-test.example",
+      "level": 8,
+      "evidence": [
+        "14 requests with SQL injection payloads to /login",
+        "The source, 192.0.2.10, is on the approved test scanner list",
+        "The approved test window closed yesterday"
+      ],
+      "answer": "investigate",
+      "feedback": {
+        "investigate": "Right. It may be a tester running late, or someone using the scanner's address. Confirm with the test owner before deciding.",
+        "close": "Not yet. The source looks approved but the window has closed. Confirm with the test owner first.",
+        "escalate": "A little early. One message to the test owner may explain it. Investigate, then escalate if nobody claims it."
+      },
+      "attack": { "id": "T1190", "name": "Exploit Public-Facing Application", "note": "what the traffic would be if it were not a test" },
+      "skill": { "name": "VAPT", "text": "I have been on the testing side: VAPT of internal and customer-facing web apps with BurpSuite against the OWASP Top 10." }
+    },
+    {
+      "id": "leak",
+      "title": "Staff credentials in a dark web post",
+      "source": "Threat intelligence",
+      "host": "corp.example",
+      "level": 11,
+      "evidence": [
+        "Post lists 6 addresses at corp.example with passwords",
+        "Two of the accounts are active and have no MFA",
+        "Posted three hours ago"
+      ],
+      "answer": "escalate",
+      "feedback": {
+        "escalate": "Right. Fresh, matching live accounts and no MFA. Escalate so the accounts can be reset now.",
+        "investigate": "The checks are already done: the accounts are live and the post is fresh. Escalate so resets can start.",
+        "close": "Risky. These accounts can be used right now. Escalate it."
+      },
+      "attack": { "id": "T1078", "name": "Valid Accounts", "note": "what an attacker does next with working credentials" },
+      "skill": { "name": "OSINT and dark web monitoring", "text": "At Tally Solutions I ran dark web and OSINT monitoring with OpenCTI and escalated findings." }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "title": "Trainee, Information Security Engineer",
+    "company": "Tally Solutions",
+    "location": "Bengaluru",
+    "dates": "Jan to May 2026",
+    "codename": "Active defence",
+    "points": [
+      "Tested internal and customer-facing web apps (VAPT) with BurpSuite against the OWASP Top 10.",
+      "Supported ISO 27001 audits for financial services apps: evidence, gap analysis and audit readiness.",
+      "Reviewed multi-cloud design, covering RBAC and secure data pipelines.",
+      "Monitored CrowdStrike Falcon XDR alerts, CSPM dashboards and Zimperium MTD.",
+      "Ran dark web and OSINT monitoring with OpenCTI and escalated findings.",
+      "Researched AI governance.",
+      "Developed a cybersecurity awareness program.",
+      "Assisted with a proof of concept of the Trellix DLP agent."
+    ]
+  },
+  {
+    "title": "Intern, R&D",
+    "company": "Lotus Wireless Technologies",
+    "location": "Hyderabad",
+    "dates": "Aug 2024 to May 2025",
+    "codename": "Field R&D",
+    "points": [
+      "Developed an edge computing and IoT radar system for airstrip operations as a capstone project.",
+      "Applied the RAMS model: reliability, availability, maintainability and safety."
+    ]
+  },
+  {
+    "title": "Intern, Information Security",
+    "company": "Tally Solutions",
+    "location": "",
+    "dates": "Jun to Aug 2024",
+    "codename": "Cloud hardening",
+    "points": [
+      "Analysed the impact of ISO 27001.",
+      "Prototyped AWS IAM and network security aligned to NIST and CIS.",
+      "Researched application security."
+    ]
+  },
+  {
+    "title": "Intern, Engineering & ICT",
+    "company": "Greenko Energies",
+    "location": "Hyderabad",
+    "dates": "Dec 2023 to Jan 2024",
+    "codename": "First contact",
+    "points": [
+      "Analysed data security protocols aligned to ISO 27001 and GDPR for energy infrastructure.",
+      "Worked on compliance controls with IT and drone operations teams."
+    ]
+  }
+]

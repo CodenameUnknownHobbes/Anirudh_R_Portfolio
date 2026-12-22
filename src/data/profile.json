@@ -1,0 +1,23 @@
+{
+  "name": "Rama Anirudh Rebbapragada",
+  "role": "Information Security Engineer",
+  "headline": "Information Security Engineer · SOC and detection · VAPT · GRC",
+  "location": "Galway, Ireland",
+  "email": "anirudhrama18@gmail.com",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/rama-anirudh-r-5544601a7/", "icon": "link" },
+    { "label": "GitHub", "url": "https://github.com/CodenameUnknownHobbes", "icon": "branch" }
+  ],
+  "site": "https://anirudhrebbapragada.com/",
+  "summary": "Information Security professional with hands-on VAPT, EDR/XDR, CSPM and threat intelligence experience. Works with ISO/IEC 27001, PCI DSS, NIST CSF and MITRE ATT&CK, and has supported ISO 27001 audits, dark web monitoring and security automation in financial services environments.",
+  "education": [
+    { "degree": "MSc Information Systems Management", "school": "University of Galway", "dates": "Sep 2026 to present" },
+    { "degree": "BTech Aerospace Engineering", "school": "VIT Bhopal University", "dates": "Aug 2021 to May 2025" }
+  ],
+  "languages": [
+    { "name": "English", "level": "fluent" },
+    { "name": "Hindi", "level": "professional" },
+    { "name": "Kannada", "level": "professional" },
+    { "name": "German", "level": "conversational" }
+  ]
+}
