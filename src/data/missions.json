@@ -1,0 +1,54 @@
+[
+  {
+    "number": "04",
+    "codename": "Active intel",
+    "state": "complete",
+    "title": "Trainee, Information Security Engineer",
+    "company": "Tally Solutions",
+    "dates": "Jan – May 2026",
+    "location": "Bengaluru",
+    "points": [
+      "Monitored CrowdStrike Falcon XDR alerts, CSPM dashboards and Zimperium MTD",
+      "Dark web and OSINT monitoring in OpenCTI, with findings escalated to the security team",
+      "VAPT of internal and customer-facing web apps with BurpSuite against the OWASP Top 10",
+      "ISO/IEC 27001 audit evidence, gap analysis and audit readiness for financial services apps",
+      "Also: multi-cloud design review, AI governance research, a security awareness program and a Trellix DLP PoC"
+    ]
+  },
+  {
+    "number": "03",
+    "codename": "Field R&D",
+    "state": "complete",
+    "title": "Intern, R&D",
+    "company": "Lotus Wireless Technologies",
+    "dates": "Aug 2024 – May 2025",
+    "location": "Hyderabad",
+    "points": [
+      "Edge and IoT radar system for airstrip operations",
+      "Designed to the RAMS model: reliability, availability, maintainability, safety"
+    ]
+  },
+  {
+    "number": "02",
+    "codename": "Cloud hardening",
+    "state": "complete",
+    "title": "Intern, Information Security",
+    "company": "Tally Solutions",
+    "dates": "Jun – Aug 2024",
+    "location": "Bengaluru",
+    "points": [
+      "Analysis of ISO/IEC 27001's impact on security posture and compliance",
+      "AWS IAM and network security prototypes aligned to NIST and CIS"
+    ]
+  },
+  {
+    "number": "01",
+    "codename": "First contact",
+    "state": "complete",
+    "title": "Intern, Engineering & ICT",
+    "company": "Greenko Energies",
+    "dates": "Dec 2023 – Jan 2024",
+    "location": "Hyderabad",
+    "points": ["ISO/IEC 27001 and GDPR controls for energy infrastructure"]
+  }
+]

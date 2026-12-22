@@ -1,0 +1,78 @@
+{
+  "host": "opsconsole://anirudh",
+  "session": "session: guest",
+  "prompt": "guest@ops:~$",
+  "boot": [
+    { "text": "[ ok ] mounting /dev/portfolio" },
+    { "text": "[ ok ] loading modules: vapt, grc, cspm, threat-intel" },
+    { "text": "[ ok ] verifying ISO/IEC 27001 controls ... ok" },
+    { "text": "[ ok ] wazuh agents connected, suricata online" },
+    { "text": "[ ok ] operator profile decrypted. welcome, visitor.", "highlight": true }
+  ],
+  "commands": [
+    { "id": "whoami", "name": "whoami", "aliases": ["about", "profile", "home"] },
+    { "id": "missions", "name": "missions --log", "aliases": ["missions", "experience", "work"] },
+    { "id": "quests", "name": "side-quests", "aliases": ["quests", "projects", "soc-lab"] },
+    { "id": "arsenal", "name": "inventory --arsenal", "aliases": ["inventory", "arsenal", "skills"] },
+    { "id": "badges", "name": "badges", "aliases": ["certs", "certifications"] },
+    { "id": "report", "name": "cat field_report.txt", "aliases": ["cat", "field_report.txt", "field-report", "intel"] },
+    { "id": "contact", "name": "./establish_channel", "aliases": ["establish_channel", "contact", "hire"] }
+  ],
+  "utilities": [
+    { "id": "help", "aliases": ["help", "ls", "man", "?"] },
+    { "id": "plain", "aliases": ["plain", "recruiter"] },
+    { "id": "clear", "aliases": ["clear", "cls"] },
+    { "id": "reset", "aliases": ["reset"] }
+  ],
+  "report": {
+    "text": "[ field report pending ]",
+    "note": "This file is reserved for a reference and has not been filed yet."
+  },
+  "contact": "Hiring for security? The channel is open.",
+  "messages": {
+    "start": "Type help, or pick a command above. Some commands are not listed.",
+    "help": "commands: {commands}\nalso: plain, clear, reset\nhint: admins sometimes need elevated privileges",
+    "loadedNew": "Loaded {name}. +{xp} XP",
+    "loaded": "Loaded {name}.",
+    "unknown": "{cmd}: command not found. Try help.",
+    "suggest": "{cmd}: command not found. Did you mean {name}?",
+    "reset": "Progress erased from this browser."
+  },
+  "ui": {
+    "operator": "OPERATOR",
+    "hint": "Explore the console to earn XP. Pick a command, or type one. Recruiters can switch to plain view at the top right.",
+    "level": "LVL {n}",
+    "xp": "{n} XP",
+    "progress": "Exploration progress",
+    "plain": "Plain view",
+    "game": "Game view",
+    "print": "Print or save as PDF",
+    "run": "Run",
+    "placeholder": "type help",
+    "consoleLabel": "Console",
+    "commandsLabel": "Commands",
+    "bootLabel": "Boot log",
+    "visited": "visited",
+    "skip": "Skip to console",
+    "profile": "PROFILE",
+    "origin": "ORIGIN STORY · EDUCATION",
+    "inProgress": "IN PROGRESS",
+    "status": "STATUS",
+    "languages": "Languages: {list}",
+    "mission": "MISSION {n} · {codename}",
+    "complete": "COMPLETE",
+    "active": "ACTIVE",
+    "items": "{n} items",
+    "footer": "© 2026 Anirudh Rebbapragada · anirudhrebbapragada.com · original concept, fictional console"
+  },
+  "plain": {
+    "summary": "Summary",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "certifications": "Certifications",
+    "education": "Education",
+    "languages": "Languages",
+    "stack": "Stack"
+  }
+}

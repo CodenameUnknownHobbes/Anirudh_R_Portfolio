@@ -1,0 +1,26 @@
+{
+  "xp": { "visit": 100, "egg": 250, "perLevel": 250 },
+  "items": [
+    { "id": "whoami", "label": "Recon complete" },
+    { "id": "missions", "label": "Mission log read" },
+    { "id": "arsenal", "label": "Arsenal inspected" },
+    { "id": "report", "label": "Intel gathered" },
+    { "id": "contact", "label": "Channel found" },
+    { "id": "egg", "label": "Backdoor found", "secret": true }
+  ],
+  "ui": {
+    "title": "ACHIEVEMENTS · {n} of {total}",
+    "toast": "ACHIEVEMENT UNLOCKED",
+    "secret": "???",
+    "unlocked": "unlocked",
+    "locked": "locked"
+  },
+  "egg": {
+    "triggers": ["sudo", "su"],
+    "message": "Elevated privileges granted. Achievement unlocked. +{xp} XP",
+    "again": "You already have root here.",
+    "title": "ACHIEVEMENT UNLOCKED · Backdoor found (+250 XP)",
+    "text": "Root access granted. You clearly know your way around a shell. Let's talk.",
+    "action": "Open secure channel"
+  }
+}

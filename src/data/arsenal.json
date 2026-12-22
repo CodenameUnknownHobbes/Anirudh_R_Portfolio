@@ -1,0 +1,51 @@
+[
+  { "group": "SOC & Detection", "items": [
+    { "name": "Wazuh", "icon": "search" },
+    { "name": "Suricata", "icon": "signal" },
+    { "name": "osquery", "icon": "monitor" },
+    { "name": "CrowdStrike Falcon XDR", "icon": "shield" },
+    { "name": "OpenCTI", "icon": "nodes" },
+    { "name": "Zimperium MTD", "icon": "phone" },
+    { "name": "VirusTotal API", "icon": "layers" },
+    { "name": "MITRE ATT&CK", "icon": "target" }
+  ] },
+  { "group": "Security tools", "items": [
+    { "name": "BurpSuite", "icon": "bug" },
+    { "name": "AWS WAF", "icon": "shield-check" }
+  ] },
+  { "group": "Security frameworks", "items": [
+    { "name": "ISO/IEC 27001", "icon": "shield-check" },
+    { "name": "PCI DSS", "icon": "card" },
+    { "name": "NIST CSF", "icon": "clipboard" },
+    { "name": "OWASP Top 10", "icon": "bug" },
+    { "name": "GDPR", "icon": "lock" },
+    { "name": "EU AI Act 2026", "icon": "spark" }
+  ] },
+  { "group": "Security domains", "items": [
+    { "name": "VAPT / Pen testing", "icon": "crosshair" },
+    { "name": "CSPM", "icon": "cloud" },
+    { "name": "EDR / XDR", "icon": "monitor" },
+    { "name": "Threat intelligence", "icon": "pulse" },
+    { "name": "Dark web & OSINT", "icon": "eye" },
+    { "name": "Incident response", "icon": "lifebuoy" }
+  ] },
+  { "group": "Cloud & infrastructure", "items": [
+    { "name": "AWS IAM", "icon": "key" },
+    { "name": "AWS EC2", "icon": "server" },
+    { "name": "AWS S3", "icon": "bucket" },
+    { "name": "AWS CloudWatch", "icon": "chart" },
+    { "name": "Cloudflare", "icon": "globe" },
+    { "name": "Cloudflare Workers AI", "icon": "bot" }
+  ] },
+  { "group": "Programming & scripting", "items": [
+    { "name": "Python", "icon": "python" },
+    { "name": "Bash", "icon": "terminal" },
+    { "name": "Java", "icon": "cup" }
+  ] },
+  { "group": "Platforms & tools", "items": [
+    { "name": "JIRA", "icon": "board" },
+    { "name": "Confluence", "icon": "file" },
+    { "name": "GitHub", "icon": "branch" },
+    { "name": "GitHub Actions", "icon": "bolt" }
+  ] }
+]
