@@ -1,51 +1,50 @@
 [
   { "group": "SOC & Detection", "items": [
-    { "name": "Wazuh", "icon": "search" },
-    { "name": "Suricata", "icon": "signal" },
-    { "name": "osquery", "icon": "monitor" },
-    { "name": "CrowdStrike Falcon XDR", "icon": "shield" },
-    { "name": "OpenCTI", "icon": "nodes" },
-    { "name": "Zimperium MTD", "icon": "phone" },
-    { "name": "VirusTotal API", "icon": "layers" },
-    { "name": "MITRE ATT&CK", "icon": "target" }
+    { "name": "Wazuh", "logo": "wazuh.png" },
+    { "name": "Suricata", "logo": "suricata.png" },
+    { "name": "CrowdStrike Falcon XDR", "logo": "crowdstrike.png" },
+    { "name": "OpenCTI", "logo": "opencti.png" },
+    { "name": "Zimperium MTD", "logo": "zimperium.svg" },
+    { "name": "VirusTotal API", "logo": "virustotal.svg" },
+    { "name": "MITRE ATT&CK", "logo": "attack.png" }
   ] },
   { "group": "Security tools", "items": [
-    { "name": "BurpSuite", "icon": "bug" },
-    { "name": "AWS WAF", "icon": "shield-check" }
+    { "name": "BurpSuite", "logo": "burpsuite.svg" },
+    { "name": "AWS WAF", "logo": "aws-waf.svg" }
   ] },
   { "group": "Security frameworks", "items": [
-    { "name": "ISO/IEC 27001", "icon": "shield-check" },
+    { "name": "ISO/IEC 27001", "icon": "certificate" },
     { "name": "PCI DSS", "icon": "card" },
     { "name": "NIST CSF", "icon": "clipboard" },
-    { "name": "OWASP Top 10", "icon": "bug" },
-    { "name": "GDPR", "icon": "lock" },
-    { "name": "EU AI Act 2026", "icon": "spark" }
+    { "name": "OWASP Top 10", "logo": "owasp.svg" },
+    { "name": "GDPR", "logo": "eu.svg" },
+    { "name": "EU AI Act 2026", "logo": "eu.svg" }
   ] },
   { "group": "Security domains", "items": [
-    { "name": "VAPT / Pen testing", "icon": "crosshair" },
-    { "name": "CSPM", "icon": "cloud" },
+    { "name": "VAPT / Pen testing", "icon": "shield-search" },
+    { "name": "CSPM", "icon": "cloud-search" },
     { "name": "EDR / XDR", "icon": "monitor" },
-    { "name": "Threat intelligence", "icon": "pulse" },
-    { "name": "Dark web & OSINT", "icon": "eye" },
-    { "name": "Incident response", "icon": "lifebuoy" }
+    { "name": "Threat intelligence", "icon": "radar" },
+    { "name": "Dark web & OSINT", "icon": "spy" },
+    { "name": "Incident response", "icon": "siren" }
   ] },
   { "group": "Cloud & infrastructure", "items": [
-    { "name": "AWS IAM", "icon": "key" },
-    { "name": "AWS EC2", "icon": "server" },
-    { "name": "AWS S3", "icon": "bucket" },
-    { "name": "AWS CloudWatch", "icon": "chart" },
-    { "name": "Cloudflare", "icon": "globe" },
-    { "name": "Cloudflare Workers AI", "icon": "bot" }
+    { "name": "AWS IAM", "logo": "aws-iam.svg" },
+    { "name": "AWS EC2", "logo": "aws-ec2.svg" },
+    { "name": "AWS S3", "logo": "aws-s3.svg" },
+    { "name": "AWS CloudWatch", "logo": "aws-cloudwatch.svg" },
+    { "name": "Cloudflare", "logo": "cloudflare.svg" },
+    { "name": "Cloudflare Workers AI", "logo": "cloudflare-workers.svg" }
   ] },
   { "group": "Programming & scripting", "items": [
-    { "name": "Python", "icon": "python" },
-    { "name": "Bash", "icon": "terminal" },
-    { "name": "Java", "icon": "cup" }
+    { "name": "Python", "logo": "python.svg" },
+    { "name": "Bash", "logo": "bash.svg" },
+    { "name": "Java", "logo": "java.svg" }
   ] },
   { "group": "Platforms & tools", "items": [
-    { "name": "JIRA", "icon": "board" },
-    { "name": "Confluence", "icon": "file" },
-    { "name": "GitHub", "icon": "branch" },
-    { "name": "GitHub Actions", "icon": "bolt" }
+    { "name": "JIRA", "logo": "jira.svg" },
+    { "name": "Confluence", "logo": "confluence.svg" },
+    { "name": "GitHub", "logo": "github.svg" },
+    { "name": "GitHub Actions", "logo": "github-actions.svg" }
   ] }
 ]

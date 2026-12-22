@@ -50,5 +50,9 @@ export function plainView({ profile, missions, quests, arsenal, badges, config }
         h('div', null, h('dt', null, g.group), h('dd', null, g.items.map((i) => i.name).join(', ')))))),
     section('certifications', plain.certifications,
       h('ul', null, badges.map((b) => h('li', null, `${b.name}, ${b.issuer}, ${b.date}`)))),
-    section('languages', plain.languages, h('p', null, profile.languages)));
+    section('languages', plain.languages, h('p', null, profile.languages)),
+    section('testimonial', plain.testimonial,
+      h('figure', null,
+        h('blockquote', null, h('p', null, `“${config.report.quote}”`)),
+        h('figcaption', { class: 'meta' }, config.report.source))));
 }

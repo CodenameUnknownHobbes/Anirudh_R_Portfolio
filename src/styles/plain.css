@@ -45,7 +45,7 @@
   .plain h3 { font-size: 10.5pt; }
   .skill-lines { gap: 1pt; }
   .dates, .meta { font-size: 9pt; }
-  .plain article { break-inside: avoid; }
+  .plain article, .plain figure { break-inside: avoid; }
   .plain article + article { margin-top: 7pt; }
   .plain a { text-decoration: none; }
 }

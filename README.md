@@ -51,3 +51,5 @@ To change the accent colours, edit `--accent` and `--accent-2` (and their tints)
 Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and deploys `dist/` to GitHub Pages.
 
 Fonts: JetBrains Mono and IBM Plex Sans, both under the SIL Open Font License. Licence texts are in `public/licenses/`.
+
+Icons: [Tabler Icons](https://tabler.io/icons) (MIT). Product logos in `public/images/logos/` belong to their owners and only identify the tools. They come from each vendor's own site, [SVG Logos](https://github.com/gilbarbara/logos) and [Simple Icons](https://simpleicons.org/).
