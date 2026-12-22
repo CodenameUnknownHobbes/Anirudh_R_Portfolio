@@ -32,7 +32,7 @@ npm run preview  # serve the built site
 
 To change the accent colours, edit `--accent` and `--accent-2` (and their tints) in `src/styles/tokens.css`.
 
-`public/resume.pdf` is the published résumé, with phone numbers removed. The build check cannot read text inside a PDF, so remove them again before replacing the file.
+`public/resume.pdf` is the published résumé. It is the only file that may contain phone numbers; the build check keeps them out of everything else.
 
 ## Security choices
 
