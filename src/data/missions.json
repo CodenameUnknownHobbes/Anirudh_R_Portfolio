@@ -5,6 +5,8 @@
     "state": "complete",
     "title": "Trainee, Information Security Engineer",
     "company": "Tally Solutions",
+    "url": "https://tallysolutions.com",
+    "logo": "tally.svg",
     "dates": "Jan – May 2026",
     "location": "Bengaluru",
     "points": [
@@ -23,10 +25,7 @@
     "company": "Lotus Wireless Technologies",
     "dates": "Aug 2024 – May 2025",
     "location": "Hyderabad",
-    "points": [
-      "Edge and IoT radar system for airstrip operations",
-      "Designed to the RAMS model: reliability, availability, maintainability, safety"
-    ]
+    "points": ["Engineering capstone project"]
   },
   {
     "number": "02",
@@ -34,6 +33,8 @@
     "state": "complete",
     "title": "Intern, Information Security",
     "company": "Tally Solutions",
+    "url": "https://tallysolutions.com",
+    "logo": "tally.svg",
     "dates": "Jun – Aug 2024",
     "location": "Bengaluru",
     "points": [
@@ -49,6 +50,6 @@
     "company": "Greenko Energies",
     "dates": "Dec 2023 – Jan 2024",
     "location": "Hyderabad",
-    "points": ["ISO/IEC 27001 and GDPR controls for energy infrastructure"]
+    "points": ["Security controls for energy sector"]
   }
 ]

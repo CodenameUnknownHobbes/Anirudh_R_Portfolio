@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderPlain } from '../build/plain-view.js';
 import { createParser } from '../src/console/parser.js';
@@ -86,16 +86,27 @@ test('tampered storage cannot invent progress', () => {
   }
 });
 
-test('every arsenal icon exists', () => {
+test('every arsenal logo and icon exists', () => {
   const icons = read('icons');
-  read('arsenal').flatMap((g) => g.items).forEach((i) => assert.ok(icons[i.icon], i.icon));
+  read('arsenal').flatMap((g) => g.items).forEach((i) => assert.ok(
+    i.logo ? existsSync(new URL(`../public/images/logos/${i.logo}`, import.meta.url)) : icons[i.icon], i.name));
+});
+
+test('company logos exist and the testimonial links to its author', () => {
+  const tally = read('missions').filter((m) => m.company === 'Tally Solutions');
+  assert.equal(tally.length, 2);
+  for (const m of tally) {
+    assert.equal(m.url, 'https://tallysolutions.com');
+    assert.ok(existsSync(`public/images/logos/${m.logo}`));
+  }
+  assert.match(config.report.url, /^https:\/\/www\.linkedin\.com\/in\/bharath-kodangala-/);
 });
 
 test('content leads with SOC work and leaves out what was ruled out', () => {
   assert.equal(read('quests')[0].title, 'Home SOC Lab');
   assert.equal(read('arsenal')[0].group, 'SOC & Detection');
   const all = renderPlain() + readdirSync(DATA).filter((f) => f !== 'icons.json').map((f) => readFileSync(new URL(f, DATA), 'utf8')).join('');
-  for (const term of ['Nessus', 'Wireshark', 'Nmap', 'Azure', 'C++', 'SOC 1', 'SOC 2', 'passwordless', 'Patient Care', 'commendable', 'Mr. Robot']) {
+  for (const term of ['Nessus', 'Wireshark', 'Nmap', 'Azure', 'C++', 'SOC 1', 'SOC 2', 'passwordless', 'Patient Care', 'Mr. Robot']) {
     assert.ok(!all.toLowerCase().includes(term.toLowerCase()), term);
   }
   assert.doesNotMatch(all, /\+\d{2,3}[\s-]?\d{7,}/);

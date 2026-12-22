@@ -34,10 +34,11 @@ export function createHud({ progress, game, ui }) {
       refs.bar.setAttribute('aria-valuetext', `${refs.level.textContent}, ${refs.xp.textContent}`);
       refs.fill.style.width = `${progress.percent()}%`; // CSSOM, so the CSP allows it
       refs.title.textContent = fill(game.ui.title, { n: list.filter((a) => a.earned).length, total: list.length });
-      mount(refs.list, ...list.map((a) =>
+      // A secret achievement stays out of the list until it is found.
+      mount(refs.list, ...list.filter((a) => a.earned || !a.secret).map((a) =>
         h('li', { class: a.earned ? 'is-earned' : null },
           h('span', { 'aria-hidden': 'true' }, a.earned ? '■ ' : '□ '),
-          a.secret && !a.earned ? game.ui.secret : a.label,
+          a.label,
           h('span', { class: 'sr-only' }, `, ${a.earned ? game.ui.unlocked : game.ui.locked}`))));
     },
     celebrate(achievement) {

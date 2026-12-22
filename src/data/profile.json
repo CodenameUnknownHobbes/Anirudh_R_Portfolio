@@ -9,7 +9,7 @@
     { "label": "resume.pdf", "url": "/resume.pdf" }
   ],
   "site": "anirudhrebbapragada.com",
-  "summary": "I monitor, detect and close security gaps across endpoints, cloud posture, web apps and threat intelligence. I built and run a home SOC on open-source tooling, and I help keep compliance programs audit-ready with ISO/IEC 27001, PCI DSS, NIST CSF and MITRE ATT&CK.",
+  "summary": "Information security engineer with hands-on SOC, VAPT and GRC experience. I monitor endpoints and cloud posture, test web applications, track threat intelligence, and support ISO/IEC 27001 and PCI DSS audits. I'm currently studying for an MSc in Information Systems Management at the University of Galway and building an authenticated consent layer for regulated financial data flows.",
   "education": [
     { "degree": "MSc, Information Systems Management", "school": "University of Galway", "dates": "Sep 2026 – present", "current": true },
     { "degree": "BTech, Aerospace Engineering", "school": "VIT Bhopal University", "dates": "Aug 2021 – May 2025", "current": false }

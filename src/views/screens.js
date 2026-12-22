@@ -25,14 +25,21 @@ const whoami = ({ profile, config: { ui } }) => [
       h('p', null, fill(ui.languages, { list: profile.languages })))),
 ];
 
+const companyLogo = ({ company, url, logo }) =>
+  h('a', { class: 'company-logo', href: url, ...external(url) },
+    h('img', { src: `/images/logos/${logo}`, alt: `${company} website`, width: '338', height: '167' }));
+
 const missions = ({ missions: list, config: { ui } }) => [
   h('div', { class: 'grid grid-missions' }, list.map((m) =>
     h('article', { class: 'panel card mission' },
       h('p', { class: 'card-top' },
         h('span', { class: 'gold' }, fill(ui.mission, { n: m.number, codename: m.codename.toUpperCase() })),
         h('span', { class: 'ok' }, m.state === 'active' ? ui.active : ui.complete)),
-      h('h3', null, `${m.title} · ${m.company}`),
-      h('p', { class: 'small muted' }, `${m.dates} · ${m.location}`),
+      h('div', { class: 'mission-head' },
+        h('div', null,
+          h('h3', null, `${m.title} · ${m.company}`),
+          h('p', { class: 'small muted' }, `${m.dates} · ${m.location}`)),
+        m.logo ? companyLogo(m) : null),
       bullets(m.points)))),
 ];
 
@@ -46,12 +53,17 @@ const quests = ({ quests: list }) => [
       h('p', { class: 'small muted' }, [q.dates, q.stack.join(', ')].filter(Boolean).join(' · '))))),
 ];
 
+// Products carry their own logo; standards and practices get a line icon.
+const mark = (item) => (item.logo
+  ? h('img', { class: 'logo', src: `/images/logos/${item.logo}`, alt: '', width: '22', height: '22' })
+  : icon(item.icon));
+
 const arsenal = ({ arsenal: groups, config: { ui } }) => [
   h('div', { class: 'grid grid-missions' }, groups.map((g) =>
     h('div', { class: 'panel card arsenal' },
       h('h3', { class: 'group' }, h('span', null, g.group), h('span', { class: 'gold' }, fill(ui.items, { n: g.items.length }))),
       h('ul', { class: 'chips' }, g.items.map((i) =>
-        h('li', null, h('span', { class: 'tile' }, icon(i.icon)), i.name)))))),
+        h('li', null, h('span', { class: 'tile' }, mark(i)), i.name)))))),
 ];
 
 const badges = ({ badges: list }) => [
@@ -62,9 +74,11 @@ const badges = ({ badges: list }) => [
 ];
 
 const report = ({ config }) => [
-  h('div', { class: 'panel card report' },
-    h('p', { class: 'report-text' }, config.report.text),
-    h('p', { class: 'muted' }, config.report.note)),
+  h('figure', { class: 'panel report' },
+    h('blockquote', null, h('p', null, `“${config.report.quote}”`)),
+    h('figcaption', null,
+      h('a', { href: config.report.url, 'data-confirm': config.report.confirm, ...external(config.report.url) },
+        fill(config.ui.source, { name: config.report.source })))),
 ];
 
 const contact = ({ profile, config }) => [

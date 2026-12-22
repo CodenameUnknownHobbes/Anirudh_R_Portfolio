@@ -46,6 +46,10 @@ function setView(view, { focus = true } = {}) {
 
 document.getElementById('open-console').addEventListener('click', () => setView('console'));
 document.getElementById('print').addEventListener('click', () => window.print());
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-confirm]');
+  if (link && !window.confirm(link.dataset.confirm)) event.preventDefault();
+});
 window.addEventListener('hashchange', () => {
   if (hash() === 'plain') setView('plain');
   else if (app.has(hash())) {
