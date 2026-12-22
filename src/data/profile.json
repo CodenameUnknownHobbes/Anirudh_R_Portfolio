@@ -1,23 +1,24 @@
 {
-  "name": "Rama Anirudh Rebbapragada",
-  "role": "Information Security Engineer",
-  "headline": "Information Security Engineer · SOC and detection · VAPT · GRC",
+  "name": "Anirudh Rebbapragada",
+  "fullName": "Rama Anirudh Rebbapragada",
+  "headline": "Information Security Engineer · SOC & Detection · VAPT · GRC",
   "location": "Galway, Ireland",
   "email": "anirudhrama18@gmail.com",
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/rama-anirudh-r-5544601a7/", "icon": "link" },
-    { "label": "GitHub", "url": "https://github.com/CodenameUnknownHobbes", "icon": "branch" }
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/rama-anirudh-r-5544601a7/" },
+    { "label": "GitHub", "url": "https://github.com/CodenameUnknownHobbes" },
+    { "label": "resume.pdf", "url": "/resume.pdf" }
   ],
-  "site": "https://anirudhrebbapragada.com/",
-  "summary": "Information Security professional with hands-on VAPT, EDR/XDR, CSPM and threat intelligence experience. Works with ISO/IEC 27001, PCI DSS, NIST CSF and MITRE ATT&CK, and has supported ISO 27001 audits, dark web monitoring and security automation in financial services environments.",
+  "site": "anirudhrebbapragada.com",
+  "summary": "I monitor, detect and close security gaps across endpoints, cloud posture, web apps and threat intelligence. I built and run a home SOC on open-source tooling, and I help keep compliance programs audit-ready with ISO/IEC 27001, PCI DSS, NIST CSF and MITRE ATT&CK.",
   "education": [
-    { "degree": "MSc Information Systems Management", "school": "University of Galway", "dates": "Sep 2026 to present" },
-    { "degree": "BTech Aerospace Engineering", "school": "VIT Bhopal University", "dates": "Aug 2021 to May 2025" }
+    { "degree": "MSc, Information Systems Management", "school": "University of Galway", "dates": "Sep 2026 – present", "current": true },
+    { "degree": "BTech, Aerospace Engineering", "school": "VIT Bhopal University", "dates": "Aug 2021 – May 2025", "current": false }
   ],
-  "languages": [
-    { "name": "English", "level": "fluent" },
-    { "name": "Hindi", "level": "professional" },
-    { "name": "Kannada", "level": "professional" },
-    { "name": "German", "level": "conversational" }
-  ]
+  "origin": "Trained on how complex systems fail. Now I make sure they don't get broken into.",
+  "status": {
+    "available": "Available: SOC, InfoSec and GRC roles",
+    "quest": "Current quest: MSc at University of Galway"
+  },
+  "languages": "English, Hindi, Kannada, German (conversational)"
 }

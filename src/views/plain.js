@@ -1,7 +1,5 @@
 import { h } from '../lib/h.js';
-
-const external = (url) => (url.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
-const bare = (url) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+import { bare, external } from '../lib/links.js';
 
 const section = (id, title, ...body) =>
   h('section', { 'aria-labelledby': `plain-${id}` }, h('h2', { id: `plain-${id}` }, title), ...body);
@@ -16,44 +14,41 @@ const bullets = (items) => (items.length ? h('ul', null, items.map((i) => h('li'
 
 // The recruiter view. Rendered to static HTML at build time, so it is also the
 // no-JS fallback and what prints. Controls marked js-only are wired in main.js.
-export function plainView({ profile, experience, projects, skills, certifications, ui }) {
+export function plainView({ profile, missions, quests, arsenal, badges, config }) {
+  const { ui, plain } = config;
+  const printed = (l) => (l.url.startsWith('/') ? `${profile.site}${l.url}` : bare(l.url));
   return h('main', { id: 'plain', class: 'plain', tabindex: '-1' },
     h('div', { class: 'plain-tools js-only' },
-      h('button', { type: 'button', class: 'button', id: 'open-console' }, ui.plainOff),
-      h('button', { type: 'button', class: 'button', id: 'print' }, ui.print)),
+      h('button', { type: 'button', id: 'print' }, ui.print),
+      h('button', { type: 'button', id: 'open-console' }, ui.game)),
     h('header', null,
-      h('h1', null, profile.name),
+      h('h1', null, profile.fullName),
       h('p', { class: 'headline' }, profile.headline),
       h('ul', { class: 'contact-line' },
         h('li', null, profile.location),
         h('li', null, h('a', { href: `mailto:${profile.email}` }, profile.email)),
         profile.links.map((l) =>
-          h('li', null, h('a', { href: l.url, ...external(l.url) }, h('span', { class: 'screen-only' }, l.label), h('span', { class: 'print-only' }, bare(l.url))))))),
-    section('summary', ui.summary, h('p', null, profile.summary)),
-    section('experience', ui.experience,
-      experience.map((job) => entry({
-        title: job.title,
-        meta: [job.company, job.location].filter(Boolean).join(', '),
-        dates: job.dates,
-        body: bullets(job.points),
-      }))),
-    section('projects', ui.projects,
-      projects.map((p) => entry({
-        title: p.name,
-        dates: p.dates,
+          h('li', null, h('a', { href: l.url, ...external(l.url) },
+            h('span', { class: 'screen-only' }, l.label), h('span', { class: 'print-only' }, printed(l))))))),
+    section('summary', plain.summary, h('p', null, profile.summary)),
+    section('experience', plain.experience, missions.map((m) =>
+      entry({ title: m.title, meta: `${m.company}, ${m.location}`, dates: m.dates, body: bullets(m.points) }))),
+    section('projects', plain.projects, quests.map((q) =>
+      entry({
+        title: q.title,
+        dates: q.dates,
         body: [
-          h('p', null, p.summary),
-          bullets([...p.points, p.status].filter(Boolean)),
-          p.stack.length ? h('p', { class: 'meta' }, `${ui.stack}: ${p.stack.join(', ')}`) : null,
+          h('p', null, q.text),
+          bullets(q.points),
+          q.stack.length ? h('p', { class: 'meta' }, `${plain.stack}: ${q.stack.join(', ')}`) : null,
         ],
       }))),
-    section('education', ui.education,
-      profile.education.map((e) => entry({ title: e.degree, meta: e.school, dates: e.dates }))),
-    section('skills', ui.skills,
-      h('dl', { class: 'skill-lines' },
-        skills.plain.map((g) => h('div', null, h('dt', null, g.group), h('dd', null, g.items.join(', ')))))),
-    section('certifications', ui.certifications,
-      h('ul', null, certifications.map((c) => h('li', null, [c.name, c.issuer, c.date].filter(Boolean).join(', '))))),
-    section('languages', ui.languages,
-      h('p', null, profile.languages.map((l) => `${l.name} (${l.level})`).join(', '))));
+    section('education', plain.education, profile.education.map((e) =>
+      entry({ title: e.degree, meta: e.school, dates: e.dates }))),
+    section('skills', plain.skills,
+      h('dl', { class: 'skill-lines' }, arsenal.map((g) =>
+        h('div', null, h('dt', null, g.group), h('dd', null, g.items.map((i) => i.name).join(', ')))))),
+    section('certifications', plain.certifications,
+      h('ul', null, badges.map((b) => h('li', null, `${b.name}, ${b.issuer}, ${b.date}`)))),
+    section('languages', plain.languages, h('p', null, profile.languages)));
 }

@@ -1,28 +1,7 @@
-import { fill } from '../lib/h.js';
-import { reducedMotion } from '../lib/motion.js';
+import { h } from '../lib/h.js';
 
-const STEP_MS = 170;
-
-// Prints the boot lines one by one. Returns finish(), which prints the rest at once.
-export function runBoot({ lines, values, print, onDone }) {
-  const pending = lines.map((l) => ({ ...l, text: fill(l.text, values) }));
-  let timer = null;
-  let done = false;
-
-  const finish = () => {
-    if (done) return;
-    done = true;
-    clearTimeout(timer);
-    pending.splice(0).forEach(print);
-    onDone();
-  };
-  const step = () => {
-    print(pending.shift());
-    if (pending.length) timer = setTimeout(step, STEP_MS);
-    else finish();
-  };
-
-  if (reducedMotion()) finish();
-  else timer = setTimeout(step, STEP_MS);
-  return finish;
-}
+// The lines fade in one after another with CSS. Nothing waits for them, so the
+// console is usable straight away.
+export const bootLog = ({ boot, ui }) =>
+  h('section', { class: 'boot', 'aria-label': ui.bootLabel },
+    boot.map((line) => h('p', { class: line.highlight ? 'ok' : null }, line.text)));

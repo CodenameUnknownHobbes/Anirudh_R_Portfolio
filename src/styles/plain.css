@@ -1,28 +1,26 @@
-.plain { max-width: 50rem; margin: 0 auto; padding: var(--s5) clamp(1rem, 4vw, 2rem) var(--s6); }
-.plain-tools { display: flex; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s6); }
+.plain { max-width: 50rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 2.5rem; font: 400 1rem / 1.6 var(--sans); }
+.plain-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-bottom: 2rem; }
+.plain-tools button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--control); border-radius: 6px; background: var(--bg); font-size: 0.875rem; }
+.plain-tools button:hover { border-color: var(--link); color: var(--link); }
+.plain h1, .plain h2, .plain h3 { line-height: 1.25; }
 .plain h1 { font-size: clamp(1.75rem, 5vw, 2.375rem); letter-spacing: -0.02em; }
-.plain .headline { margin-top: var(--s2); font: 600 var(--text-md) / 1.5 var(--sans); }
-.contact-line { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin-top: var(--s2); }
+.plain .headline { margin-top: 0.5rem; font-weight: 600; }
+.contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin-top: 0.5rem; }
 .contact-line a { display: inline-block; }
-@media (pointer: coarse) {
-  .contact-line a { padding: 0.625rem 0; }
-  .contact-line { align-items: center; }
-}
-.plain section { margin-top: var(--s6); }
-.plain h2 { margin-bottom: var(--s4); padding-bottom: var(--s1); border-bottom: 1px solid var(--line); font-size: var(--text-lg); }
-.plain article + article { margin-top: var(--s5); }
-.entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s4); }
-.plain h3 { font-size: var(--text-md); }
-.dates, .meta { color: var(--muted); font-size: var(--text-sm); }
-.plain section ul { margin-top: var(--s2); padding-left: 1.15rem; list-style: disc; }
-.plain article .meta { margin-top: var(--s1); }
-.skill-lines { display: grid; gap: var(--s2); }
-.skill-lines div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s3); }
+@media (pointer: coarse) { .contact-line a { padding: 0.625rem 0; } }
+.plain section { margin-top: 2.25rem; }
+.plain h2 { margin-bottom: 1rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); font-size: 1.1875rem; }
+.plain article + article { margin-top: 1.5rem; }
+.entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.plain h3 { font-size: 1rem; }
+.dates, .meta { color: var(--muted); font-size: 0.875rem; }
+.plain section ul { margin-top: 0.5rem; padding-left: 1.15rem; list-style: disc; }
+.plain article .meta { margin-top: 0.25rem; }
+.skill-lines { display: grid; gap: 0.5rem; }
+.skill-lines div { display: grid; grid-template-columns: 13rem 1fr; gap: 0.75rem; }
 .skill-lines dt { font-weight: 600; }
 .print-only { display: none; }
-@media (max-width: 34rem) {
-  .skill-lines div { grid-template-columns: 1fr; gap: 0; }
-}
+@media (max-width: 34rem) { .skill-lines div { grid-template-columns: 1fr; gap: 0; } }
 
 /* Printing always gives the plain view, whichever view is on screen. */
 @media print {
@@ -33,23 +31,20 @@
     --text: #000;
     --muted: #444;
     --line: #bbb;
-    --accent: #000;
+    --link: #000;
   }
   [data-view] #console, .plain-tools, .screen-only { display: none; }
   [data-view] #plain { display: block; }
-  [data-view='console'] body::before { display: none; }
   .print-only { display: inline; }
   /* System fonts: variable web fonts break words apart in the PDF text layer,
      which résumé parsers and copy-paste rely on. */
-  body, .plain .headline { font-family: Arial, Helvetica, sans-serif; }
-  body { font-size: 9.5pt; line-height: 1.35; }
-  .plain { max-width: none; padding: 0; }
+  .plain { max-width: none; padding: 0; font: 9.5pt / 1.35 Arial, Helvetica, sans-serif; }
   .plain h1 { font-size: 20pt; }
   .plain section { margin-top: 10pt; }
   .plain h2 { margin-bottom: 5pt; font-size: 12pt; break-after: avoid; }
+  .plain h3 { font-size: 10.5pt; }
   .skill-lines { gap: 1pt; }
   .dates, .meta { font-size: 9pt; }
-  .plain h3 { font-size: 10.5pt; }
   .plain article { break-inside: avoid; }
   .plain article + article { margin-top: 7pt; }
   .plain a { text-decoration: none; }

@@ -7,7 +7,7 @@ const TEXT = new Set(['.html', '.js', '.css', '.txt', '.xml', '.svg', '']);
 const problems = [];
 const check = (ok, message) => { if (!ok) problems.push(message); };
 
-for (const file of ['index.html', 'CNAME', 'robots.txt', 'sitemap.xml', '.well-known/security.txt', 'images/PlaygroundImage.jpg']) {
+for (const file of ['index.html', 'CNAME', 'robots.txt', 'sitemap.xml', '.well-known/security.txt', 'images/PlaygroundImage.jpg', 'resume.pdf']) {
   check(existsSync(join(DIST, file)), `missing ${file}`);
 }
 
@@ -16,7 +16,6 @@ const files = readdirSync(DIST, { recursive: true, withFileTypes: true })
   .map((e) => join(e.parentPath, e.name));
 
 for (const file of files) {
-  check(extname(file) !== '.pdf', `${file}: PDFs are not published from this build`);
   if (!TEXT.has(extname(file)) || file.includes('licenses')) continue;
   const text = readFileSync(file, 'utf8');
   check(!/\+\d{1,3}[\s-]?\(?\d[\d\s()-]{7,}\d/.test(text) && !/tel:/.test(text), `${file}: looks like it contains a phone number`);

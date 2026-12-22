@@ -11,23 +11,37 @@
   font-display: swap;
 }
 
+/* Light is the default because the plain view must work without JS. */
 :root {
+  color-scheme: light;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --bg: #ffffff;
+  --text: #18181b;
+  --muted: #52525b;
+  --line: #d4d4d8;
+  --control: #71717a;
+  --link: #0e6e4b;
+}
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.1875rem;
-  --text-xl: 1.5rem;
-
-  --s1: 0.25rem;
-  --s2: 0.5rem;
-  --s3: 0.75rem;
-  --s4: 1rem;
-  --s5: 1.5rem;
-  --s6: 2.5rem;
-
-  --radius: 4px;
-  --tap: 2.75rem;
+:root[data-view='console'] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #0f0f12;
+  --raised: #18181b;
+  --line: #27272a;
+  --control: #3f3f46;
+  --text: #e4e4e7;
+  --bright: #fafafa;
+  --soft: #d4d4d8;
+  --muted: #a1a1aa;
+  /* The two accents. Change these to re-theme the whole console. */
+  --accent: #4ade80;
+  --accent-2: #22d3ee;
+  --accent-tint: #0b1a10;
+  --accent-2-tint: #0b2026;
+  --ok: #4ade80;
+  --gold: #facc15;
+  --gold-tint: #1c1a0b;
+  --link: var(--accent-2);
 }

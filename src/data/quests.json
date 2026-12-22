@@ -1,0 +1,48 @@
+[
+  {
+    "tag": "DEFENCE · BLUE TEAM",
+    "state": "done",
+    "featured": true,
+    "title": "Home SOC Lab",
+    "text": "An open-source SOC across two macOS endpoints, from raw events to automated response with Telegram and Outlook alerts. No cloud dependency or running cost.",
+    "points": ["Tuned file integrity monitoring (FIM) to cut alert noise", "Custom dashboards in progress"],
+    "dates": "Jul 2026",
+    "stack": ["Wazuh XDR/SIEM", "Suricata IDS", "osquery", "Docker", "Tailscale VPN", "packet-filter firewall", "launchd", "VirusTotal API"]
+  },
+  {
+    "tag": "IN PROGRESS · CONSENT",
+    "state": "active",
+    "title": "Authenticated Consent Management",
+    "text": "A consent enforcement layer for regulated financial data flows: ingress and egress gates, tamper-evident audit logging and SRE visibility, to be evaluated against a double opt-in baseline.",
+    "points": ["Early stage, PoC in progress"],
+    "dates": "Oct 2026 – present",
+    "stack": []
+  },
+  {
+    "tag": "LOOT · ~3 HRS SAVED / RELEASE",
+    "state": "done",
+    "title": "Release documentation generator",
+    "text": "GitHub + JIRA + Confluence in, LLM-drafted release notes out. Saves about 3 hours per release.",
+    "points": [],
+    "dates": "Dec 2025 – Mar 2026",
+    "stack": ["Workers AI", "Python", "GitHub Actions", "Cloudflare D1/R2/KV", "AWS S3 and KMS"]
+  },
+  {
+    "tag": "BOSS · PHISHING",
+    "state": "done",
+    "title": "Phishing detection with NLP",
+    "text": "A Python prototype that classifies malicious email with natural language processing. Documented on Medium.",
+    "points": [],
+    "dates": "Jan 2025",
+    "stack": ["Python", "NLP"]
+  },
+  {
+    "tag": "DEFENCE · EDGE",
+    "state": "done",
+    "title": "AWS WAF deployment",
+    "text": "Managed rules against SQL injection and XSS, plus rate limiting, for the OWASP Top 10.",
+    "points": [],
+    "dates": "Jul 2024",
+    "stack": ["AWS WAF"]
+  }
+]

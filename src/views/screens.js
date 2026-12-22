@@ -1,122 +1,82 @@
 import { fill, h } from '../lib/h.js';
+import { external } from '../lib/links.js';
 import { icon } from '../lib/icon.js';
-import { achievementList } from '../game/hud.js';
-import { createFeed } from '../soc/feed.js';
-import { createPipeline } from '../soc/pipeline.js';
-import { createTriage } from '../game/triage.js';
 
-// One builder per console command. Each returns the nodes shown under the heading.
-export function createScreens({ data, progress, go, run }) {
-  const { profile, experience, projects, skills, certifications, alerts, config } = data;
-  const { ui } = config;
-  const lab = projects.find((p) => p.flagship);
+const screen = (id, command, ...body) =>
+  h('section', { class: `screen screen-${id}`, 'aria-labelledby': `${id}-title` },
+    h('h2', { id: `${id}-title` }, `> ${command}`),
+    body);
 
-  const stack = (items) => (items.length
-    ? h('ul', { class: 'stack', 'aria-label': ui.stack }, items.map((s) => h('li', null, s)))
-    : null);
-  const list = (items) => h('ul', { class: 'bullets' }, items.map((i) => h('li', null, i)));
+const bullets = (items) => (items.length ? h('ul', { class: 'points' }, items.map((i) => h('li', null, i))) : null);
 
-  const project = (p) =>
-    h('article', { class: p.flagship ? 'project flagship' : 'project' },
-      h('p', { class: 'eyebrow' }, [p.flagship && ui.flagship, p.dates].filter(Boolean).join(' · ')),
-      h('h3', null, p.name),
-      h('p', null, p.summary),
-      list(p.points),
-      p.status ? h('p', { class: 'status-line' }, p.status) : null,
-      stack(p.stack),
-      p.flagship
-        ? h('button', { type: 'button', class: 'button primary', on: { click: () => go('soc-lab') } }, ui.openLab)
-        : null);
+const whoami = ({ profile, config: { ui } }) => [
+  h('div', { class: 'grid' },
+    h('div', { class: 'panel card' }, h('h3', { class: 'label' }, ui.profile), h('p', null, profile.summary)),
+    h('div', { class: 'panel card' },
+      h('h3', { class: 'label' }, ui.origin),
+      profile.education.map((e) => h('div', { class: 'education' },
+        h('p', { class: 'strong' }, e.degree, e.current ? h('span', { class: 'gold' }, ` · ${ui.inProgress}`) : null),
+        h('p', null, `${e.school} · ${e.dates}`))),
+      h('p', { class: 'muted' }, profile.origin)),
+    h('div', { class: 'panel card' },
+      h('h3', { class: 'label' }, ui.status),
+      h('p', { class: 'ok' }, h('span', { 'aria-hidden': 'true' }, '● '), profile.status.available),
+      h('p', null, profile.status.quest),
+      h('p', null, fill(ui.languages, { list: profile.languages })))),
+];
 
-  // Built once, so the feed and the triage queue keep their place between visits.
-  const feed = createFeed({ alerts, ui });
-  const triage = createTriage({ config, alerts, progress, go });
-  const pipeline = createPipeline({
-    nodes: lab.pipeline, ui, onOpen: (id) => progress.award(`node:${id}`, config.xp.node),
-  });
+const missions = ({ missions: list, config: { ui } }) => [
+  h('div', { class: 'grid grid-missions' }, list.map((m) =>
+    h('article', { class: 'panel card mission' },
+      h('p', { class: 'card-top' },
+        h('span', { class: 'gold' }, fill(ui.mission, { n: m.number, codename: m.codename.toUpperCase() })),
+        h('span', { class: 'ok' }, m.state === 'active' ? ui.active : ui.complete)),
+      h('h3', null, `${m.title} · ${m.company}`),
+      h('p', { class: 'small muted' }, `${m.dates} · ${m.location}`),
+      bullets(m.points)))),
+];
 
-  const commandRows = (items) =>
-    h('ul', { class: 'command-list' },
-      items.map((c) => h('li', null,
-        h('button', { type: 'button', class: 'button', on: { click: () => run(c.id) } }, c.id),
-        h('span', null, c.desc))));
+const quests = ({ quests: list }) => [
+  h('div', { class: 'grid grid-quests' }, list.map((q) =>
+    h('article', { class: `panel card quest${q.featured ? ' is-featured' : ''}${q.state === 'active' ? ' is-active' : ''}` },
+      h('p', { class: 'tag' }, q.tag),
+      h('h3', null, q.title),
+      h('p', { class: 'body' }, q.text),
+      bullets(q.points),
+      h('p', { class: 'small muted' }, [q.dates, q.stack.join(', ')].filter(Boolean).join(' · '))))),
+];
 
-  const screens = {
-    whoami: () => [
-      h('p', { class: 'lead' }, profile.summary),
-      h('div', { class: 'split' },
-        h('section', null,
-          h('h3', null, ui.education),
-          h('ul', { class: 'timeline' }, profile.education.map((e) =>
-            h('li', null,
-              h('p', { class: 'item-title' }, e.degree),
-              h('p', { class: 'muted' }, `${e.school}, ${e.dates}`))))),
-        h('section', null,
-          h('h3', null, ui.languages),
-          h('ul', { class: 'plain-list' }, profile.languages.map((l) =>
-            h('li', null, l.name, ' ', h('span', { class: 'muted' }, l.level)))))),
-    ],
-    missions: () => [
-      h('ol', { class: 'timeline' }, experience.map((job, i) =>
-        h('li', null,
-          h('p', { class: 'eyebrow' }, `${fill(ui.mission, { n: experience.length - i })} · ${job.codename}`),
-          h('h3', null, job.title),
-          h('p', { class: 'muted' }, [job.company, job.location, job.dates].filter(Boolean).join(' · ')),
-          list(job.points)))),
-    ],
-    projects: () => projects.map(project),
-    'soc-lab': () => [
-      h('p', { class: 'lead' }, lab.summary),
-      h('section', { 'aria-labelledby': 'pipeline-title' }, h('h3', { id: 'pipeline-title' }, ui.pipelineTitle), pipeline),
-      h('div', { class: 'split wide-left' },
-        h('section', { id: 'triage', 'aria-labelledby': 'triage-title' },
-          h('h3', { id: 'triage-title' }, ui.triageTitle, ' ', h('span', { class: 'badge' }, ui.simulated)),
-          h('p', { class: 'muted small' }, fill(ui.triageIntro, { right: config.xp.triageRight, other: config.xp.triageOther })),
-          triage.el),
-        feed.el),
-      h('section', null, h('h3', null, ui.buildTitle), list([...lab.points, lab.status]), stack(lab.stack)),
-    ],
-    arsenal: () => [
-      h('div', { class: 'capabilities' }, skills.capabilities.map((g) =>
-        h('section', null,
-          h('h3', null, g.group),
-          h('ul', { class: 'chips' }, g.items.map((s) => h('li', null, icon(s.icon), s.name)))))),
-    ],
-    badges: () => {
-      const all = progress.achievements();
-      return [
-        h('section', null,
-          h('h3', null, ui.certifications),
-          h('ul', { class: 'certs' }, certifications.map((c) =>
-            h('li', null, icon('star'),
-              h('div', null,
-                h('p', { class: 'item-title' }, c.name),
-                h('p', { class: 'muted' }, [c.issuer, c.date].filter(Boolean).join(' · '))))))),
-        h('section', null,
-          h('h3', null, ui.achievements),
-          h('p', { class: 'muted' }, fill(ui.achievementsCount, { n: all.filter((a) => a.earned).length, total: all.length })),
-          achievementList({ config, progress })),
-      ];
-    },
-    contact: () => [
-      h('p', { class: 'lead' }, ui.contactText),
-      h('ul', { class: 'contact' },
-        h('li', null, h('a', { class: 'button primary', href: `mailto:${profile.email}` }, icon('mail'), profile.email)),
-        profile.links.map((l) =>
-          h('li', null, h('a', { class: 'button', href: l.url, target: '_blank', rel: 'noopener noreferrer' }, icon(l.icon), l.label)))),
-      h('p', { class: 'muted' }, profile.location),
-    ],
-    help: () => [
-      commandRows(config.commands),
-      h('h3', null, ui.utilities),
-      commandRows(config.utilities),
-      h('p', { class: 'muted' }, config.egg.hint),
-    ],
-    egg: () => [
-      h('p', { class: 'lead' }, config.egg.text),
-      h('button', { type: 'button', class: 'button primary', on: { click: () => go('soc-lab') } }, ui.openLab),
-    ],
-  };
+const arsenal = ({ arsenal: groups, config: { ui } }) => [
+  h('div', { class: 'grid grid-missions' }, groups.map((g) =>
+    h('div', { class: 'panel card arsenal' },
+      h('h3', { class: 'group' }, h('span', null, g.group), h('span', { class: 'gold' }, fill(ui.items, { n: g.items.length }))),
+      h('ul', { class: 'chips' }, g.items.map((i) =>
+        h('li', null, h('span', { class: 'tile' }, icon(i.icon)), i.name)))))),
+];
 
-  return { build: (id) => screens[id](), feed, triage };
+const badges = ({ badges: list }) => [
+  h('ul', { class: 'badges' }, list.map((b) =>
+    h('li', null,
+      h('span', { class: 'star', 'aria-hidden': 'true' }, '★'),
+      h('div', null, h('p', { class: 'badge-name' }, b.name), h('p', { class: 'small muted' }, `${b.issuer} · ${b.date}`))))),
+];
+
+const report = ({ config }) => [
+  h('div', { class: 'panel card report' },
+    h('p', { class: 'report-text' }, config.report.text),
+    h('p', { class: 'muted' }, config.report.note)),
+];
+
+const contact = ({ profile, config }) => [
+  h('p', { class: 'pitch' }, config.contact),
+  h('ul', { class: 'channels' },
+    h('li', null, h('a', { class: 'primary', href: `mailto:${profile.email}` }, profile.email)),
+    profile.links.map((l) => h('li', null, h('a', { href: l.url, ...external(l.url) }, l.label)))),
+];
+
+const bodies = { whoami, missions, quests, arsenal, badges, report, contact };
+
+export function renderScreen(id, data) {
+  const { name } = data.config.commands.find((c) => c.id === id);
+  return screen(id, name, bodies[id](data));
 }

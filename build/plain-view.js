@@ -5,15 +5,10 @@ import { plainView } from '../src/views/plain.js';
 const read = (name) =>
   JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'));
 
-export const renderPlain = () =>
-  toHTML(plainView({
-    profile: read('profile'),
-    experience: read('experience'),
-    projects: read('projects'),
-    skills: read('skills'),
-    certifications: read('certifications'),
-    ui: read('console').ui,
-  }));
+const data = () =>
+  Object.fromEntries(['profile', 'missions', 'quests', 'arsenal', 'badges'].map((name) => [name, read(name)]));
+
+export const renderPlain = () => toHTML(plainView({ ...data(), config: read('console') }));
 
 // Bakes the plain view into index.html. The dev server also gets a relaxed CSP,
 // because Vite's hot reload needs a websocket and injects styles.

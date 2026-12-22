@@ -1,57 +1,49 @@
 import { fill, h, mount, toDOM } from '../lib/h.js';
-import { icon } from '../lib/icon.js';
 
-export function createHud({ config, progress }) {
-  const { ui } = config;
-  const el = toDOM(h('div', { class: 'hud' }));
-  const render = () => {
-    const xp = progress.xp();
-    const { number, title, from, next } = progress.level();
-    const max = next ? next.at - from : 1;
-    const value = next ? xp - from : 1;
-    const goal = next ? fill(ui.nextRank, { xp: next.at - xp, title: next.title }) : ui.topRank;
-    mount(el,
-      h('p', { class: 'hud-rank' },
-        h('span', { class: 'sr-only' }, `${ui.rank}: `), h('strong', null, `L${number}`), ` ${title}`),
-      h('progress', { max, value, 'aria-label': goal }, goal),
-      h('p', { class: 'hud-xp', title: goal }, `${xp} ${ui.xpUnit}`));
-  };
-  progress.onChange(render);
-  render();
-  return el;
-}
+const TOAST_MS = 5000;
 
-export function achievementList({ config, progress }) {
-  const { ui } = config;
-  return h('ul', { class: 'achievements' },
-    progress.achievements().map((a) => {
-      const hidden = a.secret && !a.earned;
-      return h('li', { class: a.earned ? 'earned' : null },
-        icon(a.earned ? 'star' : 'lock'),
-        h('div', null,
-          h('p', { class: 'item-title' }, hidden ? ui.secretLabel : a.label),
-          h('p', { class: 'muted' }, hidden ? ui.secretDesc : a.desc),
-          h('p', { class: 'sr-only' }, a.earned ? ui.earned : ui.locked)));
-    }));
-}
+// Level, XP bar, achievement list and unlock toast.
+export function createHud({ progress, game, ui }) {
+  const refs = {};
+  const keep = (name) => (el) => { refs[name] = el; };
+  let timer;
 
-const TOAST_MS = 3500;
+  const meter = toDOM(
+    h('div', { class: 'meter' },
+      h('span', { class: 'level', ref: keep('level') }),
+      h('div', { class: 'bar', role: 'progressbar', 'aria-label': ui.progress, 'aria-valuemin': '0', 'aria-valuemax': '100', ref: keep('bar') },
+        h('div', { ref: keep('fill') })),
+      h('span', { class: 'xp', ref: keep('xp') })),
+  );
+  const achievements = toDOM(
+    h('section', { class: 'achievements', 'aria-labelledby': 'achievements-title' },
+      h('h2', { id: 'achievements-title', ref: keep('title') }),
+      h('ul', { ref: keep('list') })),
+  );
+  const toast = toDOM(h('div', { class: 'toast-area', role: 'status' }));
 
-// Announced by the terminal log, so the toast itself is visual only.
-export function createToasts() {
-  const el = toDOM(h('div', { class: 'toasts', 'aria-hidden': 'true' }));
-  const queue = [];
-  const showNext = () => {
-    if (!queue.length) return el.replaceChildren();
-    mount(el, h('p', { class: 'toast' }, icon('star'), queue.shift()));
-    setTimeout(showNext, TOAST_MS);
-  };
   return {
-    el,
-    // One at a time, so toasts never pile up over the content.
-    show(text) {
-      queue.push(text);
-      if (!el.childElementCount) showNext();
+    meter,
+    achievements,
+    toast,
+    update() {
+      const list = progress.achievements();
+      refs.level.textContent = fill(ui.level, { n: progress.level() });
+      refs.xp.textContent = fill(ui.xp, { n: progress.xp() });
+      refs.bar.setAttribute('aria-valuenow', progress.percent());
+      refs.bar.setAttribute('aria-valuetext', `${refs.level.textContent}, ${refs.xp.textContent}`);
+      refs.fill.style.width = `${progress.percent()}%`; // CSSOM, so the CSP allows it
+      refs.title.textContent = fill(game.ui.title, { n: list.filter((a) => a.earned).length, total: list.length });
+      mount(refs.list, ...list.map((a) =>
+        h('li', { class: a.earned ? 'is-earned' : null },
+          h('span', { 'aria-hidden': 'true' }, a.earned ? '■ ' : '□ '),
+          a.secret && !a.earned ? game.ui.secret : a.label,
+          h('span', { class: 'sr-only' }, `, ${a.earned ? game.ui.unlocked : game.ui.locked}`))));
+    },
+    celebrate(achievement) {
+      clearTimeout(timer);
+      mount(toast, h('p', { class: 'toast' }, h('strong', null, game.ui.toast), ` ${achievement.label}`));
+      timer = setTimeout(() => mount(toast), TOAST_MS);
     },
   };
 }

@@ -1,12 +1,12 @@
 import profile from './data/profile.json';
-import experience from './data/experience.json';
-import projects from './data/projects.json';
-import skills from './data/skills.json';
-import certifications from './data/certifications.json';
-import alerts from './data/alerts.json';
+import missions from './data/missions.json';
+import quests from './data/quests.json';
+import arsenal from './data/arsenal.json';
+import badges from './data/badges.json';
+import game from './data/achievements.json';
 import config from './data/console.json';
-import { createConsole } from './console/app.js';
 import { createProgress } from './game/progress.js';
+import { createConsole } from './views/console.js';
 
 const root = document.documentElement;
 const plain = document.getElementById('plain');
@@ -19,47 +19,39 @@ const storage = (() => {
   }
 })();
 
-const progress = createProgress({
-  config,
-  ids: {
-    visit: config.commands.map((c) => c.id),
-    node: projects.find((p) => p.flagship).pipeline.map((n) => n.id),
-    triage: alerts.triage.map((a) => a.id),
-    right: alerts.triage.map((a) => a.id),
-  },
-  storage,
-});
-
+const progress = createProgress({ config: game, ids: config.commands.map((c) => c.id), storage });
 const app = createConsole({
-  data: { profile, experience, projects, skills, certifications, alerts, config },
+  data: { profile, missions, quests, arsenal, badges, game, config },
   progress,
   showPlain: () => setView('plain'),
 });
 plain.before(app.el);
 
+const hash = () => window.location.hash.slice(1);
 let started = false;
+
 function setView(view, { focus = true } = {}) {
+  const toPlain = view === 'plain';
   root.dataset.view = view;
-  const onPlain = view === 'plain';
-  const hash = window.location.hash.slice(1);
-  if (onPlain) {
-    window.history.replaceState(null, '', '#plain');
-  } else if (hash === 'plain') {
-    window.history.replaceState(null, '', window.location.pathname);
-  }
-  if (!onPlain && !started) {
+  if (toPlain) window.history.replaceState(null, '', '#plain');
+  else if (hash() === 'plain') window.history.replaceState(null, '', window.location.pathname);
+  if (!toPlain && !started) {
     started = true;
-    app.start(hash);
+    app.start(hash());
   }
   if (!focus) return;
   window.scrollTo(0, 0);
-  (onPlain ? plain : app.el.querySelector('#cmd')).focus({ preventScroll: true });
+  (toPlain ? plain : document.getElementById('open-plain')).focus({ preventScroll: true });
 }
 
 document.getElementById('open-console').addEventListener('click', () => setView('console'));
 document.getElementById('print').addEventListener('click', () => window.print());
 window.addEventListener('hashchange', () => {
-  if (window.location.hash === '#plain') setView('plain');
+  if (hash() === 'plain') setView('plain');
+  else if (app.has(hash())) {
+    setView('console', { focus: false });
+    app.open(hash());
+  }
 });
 
 setView(root.dataset.view === 'plain' ? 'plain' : 'console', { focus: false });

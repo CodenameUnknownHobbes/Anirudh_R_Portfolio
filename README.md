@@ -1,6 +1,6 @@
 # Anirudh Rebbapragada: portfolio
 
-A portfolio you explore as a SOC analyst on shift: a terminal, a simulated alert feed, a triage mini-game and a walk through my Home SOC Lab. There is also a plain view for reading and printing.
+A portfolio you explore as a gamified ops console: click or type commands, earn XP and unlock six achievements, one of them hidden. There is also a plain view for reading and printing.
 
 **Live site:** [anirudhrebbapragada.com](https://anirudhrebbapragada.com/) · **Plain view:** [anirudhrebbapragada.com/#plain](https://anirudhrebbapragada.com/#plain)
 
@@ -23,13 +23,16 @@ npm run preview  # serve the built site
 | Path | What it holds |
 | --- | --- |
 | `src/data/*.json` | All content and interface text. Edit these to change what the site says. |
-| `src/console/` | Terminal, command parser and boot sequence |
-| `src/game/` | XP, ranks, achievements and the triage game |
-| `src/soc/` | Pipeline diagram and simulated alert feed |
-| `src/views/` | Console screens and the plain view |
-| `src/styles/` | Tokens, themes, layout, components and print styles |
+| `src/console/` | Terminal, command parser and boot log |
+| `src/game/` | XP, levels, achievements and the easter egg |
+| `src/views/` | Console layout, its screens and the plain view |
+| `src/styles/` | Tokens, base, console, plain view and print styles |
 | `build/` | Plain view prerendering and the check that runs on `dist/` |
-| `public/` | Files copied as they are: `CNAME`, `robots.txt`, `sitemap.xml`, `security.txt`, images |
+| `public/` | Files copied as they are: `CNAME`, `robots.txt`, `sitemap.xml`, `security.txt`, `resume.pdf`, images |
+
+To change the accent colours, edit `--accent` and `--accent-2` (and their tints) in `src/styles/tokens.css`.
+
+`public/resume.pdf` is the published résumé, with phone numbers removed. The build check cannot read text inside a PDF, so remove them again before replacing the file.
 
 ## Security choices
 
