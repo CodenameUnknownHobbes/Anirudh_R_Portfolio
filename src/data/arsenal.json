@@ -29,6 +29,7 @@
     { "name": "Incident response", "icon": "siren" }
   ] },
   { "group": "Cloud & infrastructure", "items": [
+    { "name": "AWS", "logo": "aws.svg" },
     { "name": "AWS IAM", "logo": "aws-iam.svg" },
     { "name": "AWS EC2", "logo": "aws-ec2.svg" },
     { "name": "AWS S3", "logo": "aws-s3.svg" },
