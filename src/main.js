@@ -6,6 +6,8 @@ import badges from './data/badges.json';
 import game from './data/achievements.json';
 import config from './data/console.json';
 import { createProgress } from './game/progress.js';
+import { fill } from './lib/h.js';
+import { bare } from './lib/links.js';
 import { createConsole } from './views/console.js';
 
 const root = document.documentElement;
@@ -46,9 +48,12 @@ function setView(view, { focus = true } = {}) {
 
 document.getElementById('open-console').addEventListener('click', () => setView('console'));
 document.getElementById('print').addEventListener('click', () => window.print());
+// Ask before any link leaves the site. A link can bring its own wording in data-confirm.
 document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[data-confirm]');
-  if (link && !window.confirm(link.dataset.confirm)) event.preventDefault();
+  const link = event.target.closest('a[target="_blank"]');
+  if (!link) return;
+  const question = link.dataset.confirm ?? fill(config.messages.leave, { site: bare(link.origin) });
+  if (!window.confirm(question)) event.preventDefault();
 });
 window.addEventListener('hashchange', () => {
   if (hash() === 'plain') setView('plain');

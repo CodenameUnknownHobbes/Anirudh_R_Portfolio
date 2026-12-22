@@ -32,6 +32,7 @@
   },
   "contact": "Hiring for security? The channel is open.",
   "messages": {
+    "leave": "You are leaving this site. Open {site}?",
     "start": "Type help, or pick a command above. Some commands are not listed.",
     "help": "commands: {commands}\nalso: plain, clear, reset\nhint: admins sometimes need elevated privileges",
     "loadedNew": "Loaded {name}. +{xp} XP",
