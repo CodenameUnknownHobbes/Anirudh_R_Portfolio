@@ -92,6 +92,16 @@ test('every arsenal logo and icon exists', () => {
     i.logo ? existsSync(new URL(`../public/images/logos/${i.logo}`, import.meta.url)) : icons[i.icon], i.name));
 });
 
+test('company logos exist and the testimonial links to its author', () => {
+  const tally = read('missions').filter((m) => m.company === 'Tally Solutions');
+  assert.equal(tally.length, 2);
+  for (const m of tally) {
+    assert.equal(m.url, 'https://tallysolutions.com');
+    assert.ok(existsSync(`public/images/logos/${m.logo}`));
+  }
+  assert.match(config.report.url, /^https:\/\/www\.linkedin\.com\/in\/bharath-kodangala-/);
+});
+
 test('content leads with SOC work and leaves out what was ruled out', () => {
   assert.equal(read('quests')[0].title, 'Home SOC Lab');
   assert.equal(read('arsenal')[0].group, 'SOC & Detection');

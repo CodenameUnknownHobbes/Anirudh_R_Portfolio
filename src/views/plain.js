@@ -32,7 +32,7 @@ export function plainView({ profile, missions, quests, arsenal, badges, config }
             h('span', { class: 'screen-only' }, l.label), h('span', { class: 'print-only' }, printed(l))))))),
     section('summary', plain.summary, h('p', null, profile.summary)),
     section('experience', plain.experience, missions.map((m) =>
-      entry({ title: m.title, meta: `${m.company}, ${m.location}`, dates: m.dates, body: bullets(m.points) }))),
+      entry({ title: m.title, meta: [m.url ? h('a', { href: m.url, ...external(m.url) }, m.company) : m.company, `, ${m.location}`], dates: m.dates, body: bullets(m.points) }))),
     section('projects', plain.projects, quests.map((q) =>
       entry({
         title: q.title,
@@ -54,5 +54,6 @@ export function plainView({ profile, missions, quests, arsenal, badges, config }
     section('testimonial', plain.testimonial,
       h('figure', null,
         h('blockquote', null, h('p', null, `“${config.report.quote}”`)),
-        h('figcaption', { class: 'meta' }, config.report.source))));
+        h('figcaption', { class: 'meta' },
+          h('a', { href: config.report.url, 'data-confirm': config.report.confirm, ...external(config.report.url) }, config.report.source)))));
 }

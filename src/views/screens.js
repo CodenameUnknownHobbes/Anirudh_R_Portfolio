@@ -25,14 +25,21 @@ const whoami = ({ profile, config: { ui } }) => [
       h('p', null, fill(ui.languages, { list: profile.languages })))),
 ];
 
+const companyLogo = ({ company, url, logo }) =>
+  h('a', { class: 'company-logo', href: url, ...external(url) },
+    h('img', { src: `/images/logos/${logo}`, alt: `${company} website`, width: '338', height: '167' }));
+
 const missions = ({ missions: list, config: { ui } }) => [
   h('div', { class: 'grid grid-missions' }, list.map((m) =>
     h('article', { class: 'panel card mission' },
       h('p', { class: 'card-top' },
         h('span', { class: 'gold' }, fill(ui.mission, { n: m.number, codename: m.codename.toUpperCase() })),
         h('span', { class: 'ok' }, m.state === 'active' ? ui.active : ui.complete)),
-      h('h3', null, `${m.title} · ${m.company}`),
-      h('p', { class: 'small muted' }, `${m.dates} · ${m.location}`),
+      h('div', { class: 'mission-head' },
+        h('div', null,
+          h('h3', null, `${m.title} · ${m.company}`),
+          h('p', { class: 'small muted' }, `${m.dates} · ${m.location}`)),
+        m.logo ? companyLogo(m) : null),
       bullets(m.points)))),
 ];
 
@@ -69,7 +76,9 @@ const badges = ({ badges: list }) => [
 const report = ({ config }) => [
   h('figure', { class: 'panel report' },
     h('blockquote', null, h('p', null, `“${config.report.quote}”`)),
-    h('figcaption', null, fill(config.ui.source, { name: config.report.source }))),
+    h('figcaption', null,
+      h('a', { href: config.report.url, 'data-confirm': config.report.confirm, ...external(config.report.url) },
+        fill(config.ui.source, { name: config.report.source })))),
 ];
 
 const contact = ({ profile, config }) => [

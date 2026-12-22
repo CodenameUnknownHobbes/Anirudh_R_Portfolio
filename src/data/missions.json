@@ -5,6 +5,8 @@
     "state": "complete",
     "title": "Trainee, Information Security Engineer",
     "company": "Tally Solutions",
+    "url": "https://tallysolutions.com",
+    "logo": "tally.svg",
     "dates": "Jan – May 2026",
     "location": "Bengaluru",
     "points": [
@@ -31,6 +33,8 @@
     "state": "complete",
     "title": "Intern, Information Security",
     "company": "Tally Solutions",
+    "url": "https://tallysolutions.com",
+    "logo": "tally.svg",
     "dates": "Jun – Aug 2024",
     "location": "Bengaluru",
     "points": [
