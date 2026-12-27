@@ -28,7 +28,9 @@ npm run preview  # serve the built site
 | `src/views/` | Console layout, its screens and the plain view |
 | `src/styles/` | Tokens, base, console, plain view and print styles |
 | `build/` | Plain view prerendering and the check that runs on `dist/` |
-| `public/` | Files copied as they are: `CNAME`, `robots.txt`, `sitemap.xml`, `security.txt`, `resume.pdf`, images |
+| `cloudflare/` | WAF rules, and the [setup guide](cloudflare/README.md) for hosting on Cloudflare |
+| `wazuh/` | [Cloudflare events in Wazuh](wazuh/README.md), detection rules and the OWASP test |
+| `public/` | Files copied as they are: `_headers`, `CNAME`, `robots.txt`, `sitemap.xml`, `security.txt`, `resume.pdf`, images |
 
 To change the accent colours, edit `--accent` and `--accent-2` (and their tints) in `src/styles/tokens.css`.
 
@@ -44,11 +46,13 @@ To change the accent colours, edit `--accent` and `--accent-2` (and their tints)
 - **Checked on every build.** `build/verify-dist.js` fails the build if the policy is relaxed, or if inline scripts, unsafe DOM calls, external assets or phone numbers appear in the output.
 - **Contact for reports.** See [`/.well-known/security.txt`](https://anirudhrebbapragada.com/.well-known/security.txt). It expires on 21 December 2027 and needs renewing before then.
 
-**Known limit:** GitHub Pages cannot set response headers, so the policy is delivered in a `<meta>` tag. Directives that only work as headers, such as `frame-ancestors`, are not available.
+**Response headers:** GitHub Pages cannot set them, so the policy is also in a `<meta>` tag. On Cloudflare, `public/_headers` sends it as a header, with `frame-ancestors 'none'` and others. A test keeps the two policies the same.
 
 ## Deployment
 
 Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and deploys `dist/` to GitHub Pages.
+
+The site is moving to Cloudflare. `.github/workflows/cloudflare.yml` deploys to staging or production there; see [cloudflare/README.md](cloudflare/README.md).
 
 Fonts: JetBrains Mono and IBM Plex Sans, both under the SIL Open Font License. Licence texts are in `public/licenses/`.
 
