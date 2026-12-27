@@ -5,7 +5,7 @@
   "boot": [
     { "text": "[ ok ] mounting /dev/portfolio" },
     { "text": "[ ok ] loading modules: vapt, grc, cspm, threat-intel" },
-    { "text": "[ ok ] verifying ISO/IEC 27001 controls ... ok" },
+    { "text": "[ ok ] verifying ISO/IEC 27001 controls ..." },
     { "text": "[ ok ] wazuh agents connected, suricata online" },
     { "text": "[ ok ] operator profile decrypted. welcome, visitor.", "highlight": true }
   ],
