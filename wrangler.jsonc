@@ -1,0 +1,19 @@
+// Cloudflare Workers static hosting. There is no Worker script: Cloudflare serves dist/ as it is.
+// Setup and cutover steps are in cloudflare/README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anirudh-portfolio",
+  "compatibility_date": "2026-12-25",
+  "assets": { "directory": "./dist" },
+  // The WAF only covers the custom domains, so the workers.dev addresses stay off.
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "staging": {
+      "routes": [{ "pattern": "stg.anirudhrebbapragada.com", "custom_domain": true }]
+    },
+    "production": {
+      "routes": [{ "pattern": "anirudhrebbapragada.com", "custom_domain": true }]
+    }
+  }
+}

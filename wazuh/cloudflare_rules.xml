@@ -1,0 +1,73 @@
+<!--
+  For Wazuh 4.x. Copy to /var/ossec/etc/rules/ on the manager.
+  Change the IDs if you already use any from 100500 to 100522.
+-->
+<group name="cloudflare,web,">
+  <rule id="100500" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="integration">^cloudflare-waf$</field>
+    <description>Cloudflare: $(cloudflare.action) by $(cloudflare.source) for $(cloudflare.clientRequestPath)</description>
+  </rule>
+
+  <rule id="100501" level="5">
+    <if_sid>100500</if_sid>
+    <field name="cloudflare.action">^block$</field>
+    <description>Cloudflare blocked a request: $(cloudflare.clientRequestHTTPMethodName) $(cloudflare.clientRequestPath)</description>
+    <group>cloudflare_block,</group>
+  </rule>
+
+  <rule id="100502" level="7">
+    <if_sid>100501</if_sid>
+    <field name="cloudflare.source">^firewallManaged$</field>
+    <description>Cloudflare managed rule blocked a known exploit: $(cloudflare.clientRequestPath)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>cloudflare_block,</group>
+  </rule>
+
+  <rule id="100503" level="6">
+    <if_sid>100501</if_sid>
+    <field name="cloudflare.source">^ratelimit$</field>
+    <description>Cloudflare rate limited a client</description>
+    <group>cloudflare_block,</group>
+  </rule>
+
+  <rule id="100504" level="10" frequency="10" timeframe="600">
+    <if_matched_group>cloudflare_block</if_matched_group>
+    <same_source_ip />
+    <description>Cloudflare: repeated blocks from one address, likely a scan</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+  </rule>
+</group>
+
+<!-- Results of owasp_test.py. A block is confirmed when 100510 and 100521 both fire for the same case. -->
+<group name="cloudflare,owasp_test,">
+  <!-- Staging only, so nobody can hide an attack on production behind the test's user agent. -->
+  <rule id="100510" level="3">
+    <if_sid>100501,100502,100503</if_sid>
+    <field name="cloudflare.clientRequestHTTPHost">^stg.anirudhrebbapragada.com$</field>
+    <field name="cloudflare.userAgent">^portfolio-owasp-test</field>
+    <description>OWASP test: Cloudflare confirms the block ($(cloudflare.userAgent))</description>
+  </rule>
+
+  <rule id="100520" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="integration">^owasp-test$</field>
+    <description>OWASP test $(owasp.case): $(owasp.outcome)</description>
+  </rule>
+
+  <rule id="100521" level="3">
+    <if_sid>100520</if_sid>
+    <field name="owasp.outcome">^blocked$</field>
+    <description>OWASP test $(owasp.case) ($(owasp.category)): blocked</description>
+  </rule>
+
+  <rule id="100522" level="7">
+    <if_sid>100520</if_sid>
+    <field name="owasp.outcome">^gap$</field>
+    <description>OWASP test $(owasp.case) ($(owasp.category)): not blocked by the WAF</description>
+  </rule>
+</group>
