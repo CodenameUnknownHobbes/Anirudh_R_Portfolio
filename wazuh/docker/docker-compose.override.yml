@@ -1,0 +1,32 @@
+# Adds the Cloudflare event collector to Wazuh's single-node Docker setup.
+# Copy next to wazuh-docker's single-node/docker-compose.yml. See ../README.md.
+services:
+  wazuh.manager:
+    volumes:
+      - cloudflare_events:/cloudflare:ro
+
+  cloudflare.events:
+    image: python:3.13-alpine
+    restart: unless-stopped
+    env_file: cloudflare.env
+    volumes:
+      - ./cloudflare:/app:ro
+      - cloudflare_events:/cloudflare
+    command:
+      - sh
+      - -c
+      - >-
+        mkdir -p /cloudflare/state;
+        while true; do
+        python -u /app/cloudflare_events.py --log /cloudflare/events.json --state /cloudflare/state/state.json;
+        sleep 300;
+        done
+    # The collector only needs to reach api.cloudflare.com and write to its own volume.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+
+volumes:
+  cloudflare_events:

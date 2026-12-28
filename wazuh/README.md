@@ -6,9 +6,59 @@
 | `owasp_test.py`, `owasp_cases.json` | Sends OWASP style requests to staging and records what was blocked |
 | `cloudflare_rules.xml` | Wazuh 4.x rules for both |
 
-The rules were checked against Wazuh 4.14.1. **Wazuh 5 does not load XML rules**, so they would need rewriting there.
+The rules were checked against Wazuh 4.9.2 and 4.14.1. **Wazuh 5 does not load XML rules**, so they would need rewriting there.
 
-## Install
+## Install with Docker
+
+For Wazuh's single-node Docker setup. The collector runs in its own small container, so the Cloudflare token never goes into the manager.
+
+Run these in the `wazuh-docker/single-node` folder, with `REPO` set to where this repository is:
+
+```bash
+REPO=~/Anirudh_R_Portfolio
+mkdir -p cloudflare
+cp "$REPO"/wazuh/{cloudflare_events.py,owasp_test.py,owasp_cases.json} cloudflare/
+ls docker-compose.override.yml   # if this file already exists, merge the two by hand
+cp "$REPO"/wazuh/docker/docker-compose.override.yml .
+(umask 077; touch cloudflare.env)
+```
+
+Put two lines in `cloudflare.env`. The token needs only **Zone > Analytics: Read** for this zone:
+
+```
+CLOUDFLARE_ZONE_ID=...
+CLOUDFLARE_ANALYTICS_TOKEN=...
+```
+
+Add this inside the first `<ossec_config>` block of `config/wazuh_cluster/wazuh_manager.conf`. The container overwrites its own `ossec.conf` with this file at every start.
+
+```xml
+<localfile>
+  <log_format>json</log_format>
+  <location>/cloudflare/*.json</location>
+</localfile>
+```
+
+Then start the collector and install the rules:
+
+```bash
+docker compose up -d
+docker compose cp "$REPO"/wazuh/cloudflare_rules.xml wazuh.manager:/var/ossec/etc/rules/
+docker compose exec wazuh.manager chown wazuh:wazuh /var/ossec/etc/rules/cloudflare_rules.xml
+docker compose exec wazuh.manager chmod 660 /var/ossec/etc/rules/cloudflare_rules.xml
+docker compose restart wazuh.manager
+docker compose logs cloudflare.events   # should say "N new event(s)"
+```
+
+Run the OWASP test from the same container:
+
+```bash
+docker compose exec cloudflare.events python /app/owasp_test.py --log /cloudflare/owasp-test.json
+```
+
+The files in the `cloudflare_events` volume hold visitor IP addresses, which are personal data under GDPR. Empty them from time to time.
+
+## Install on a Linux host
 
 On the Wazuh manager, or on a Linux machine with a Wazuh agent. Needs Python 3.9 or later.
 
