@@ -23,6 +23,8 @@ cp "$REPO"/wazuh/docker/docker-compose.override.yml .
 (umask 077; touch cloudflare.env)
 ```
 
+On a Mac with Apple silicon, read [Read the events with a Mac agent](#read-the-events-with-a-mac-agent) first. It replaces the `<localfile>` step below.
+
 Put two lines in `cloudflare.env`. The token needs only **Zone > Analytics: Read** for this zone:
 
 ```
@@ -57,6 +59,56 @@ docker compose exec cloudflare.events python /app/owasp_test.py --log /cloudflar
 ```
 
 The files in the `cloudflare_events` volume hold visitor IP addresses, which are personal data under GDPR. Empty them from time to time.
+
+## Read the events with a Mac agent
+
+This is the setup in use. The Wazuh 4.9.2 manager image is built for Intel, so an Apple silicon Mac emulates it. There the manager's `wazuh-logcollector` kept stopping with `select() Interrupted system call`, probably because of the emulation. The fix is to let a native Wazuh agent on the Mac read the event files:
+
+```
+cloudflare.events container -> ./events/*.json -> Mac agent -> manager -> rules
+```
+
+You need a Wazuh agent on the Mac that is connected to this manager. Follow "Install with Docker", but leave out the `<localfile>` block in `wazuh_manager.conf`, then run these in the `single-node` folder.
+
+1. Write the events to a folder on the Mac instead of the Docker volume:
+
+   ```bash
+   mkdir -p events && touch events/events.json events/owasp-test.json
+   sed -i '' 's#- cloudflare_events:/cloudflare$#- ./events:/cloudflare#' docker-compose.override.yml
+   ```
+
+   The manager keeps its read-only mount of the old volume, which is now unused.
+
+2. Tell the agent to read both files. Run this once, because it appends:
+
+   ```bash
+   sudo cp /Library/Ossec/etc/ossec.conf /Library/Ossec/etc/ossec.conf.bak
+   sudo tee -a /Library/Ossec/etc/ossec.conf >/dev/null <<EOF
+   <ossec_config>
+     <localfile>
+       <log_format>json</log_format>
+       <location>$PWD/events/events.json</location>
+     </localfile>
+     <localfile>
+       <log_format>json</log_format>
+       <location>$PWD/events/owasp-test.json</location>
+     </localfile>
+   </ossec_config>
+   EOF
+   sudo /Library/Ossec/bin/wazuh-control restart
+   ```
+
+3. Restart the containers, then run the OWASP test:
+
+   ```bash
+   docker compose up -d
+   docker compose restart wazuh.manager
+   docker compose exec cloudflare.events python /app/owasp_test.py --log /cloudflare/owasp-test.json
+   ```
+
+In Wazuh, filter on `rule.groups: owasp_test`. New alerts show the Mac under `agent.name`.
+
+The rules still belong on the manager. Any other logs the manager reads itself can still be affected by the crash. `events/` holds visitor IP addresses, so do not commit it, and empty the files from time to time.
 
 ## Install on a Linux host
 

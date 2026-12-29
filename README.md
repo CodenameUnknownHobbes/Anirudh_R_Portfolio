@@ -30,7 +30,7 @@ npm run preview  # serve the built site
 | `build/` | Plain view prerendering and the check that runs on `dist/` |
 | `cloudflare/` | WAF rules, and the [setup guide](cloudflare/README.md) for hosting on Cloudflare |
 | `wazuh/` | [Cloudflare events in Wazuh](wazuh/README.md), detection rules and the OWASP test |
-| `public/` | Files copied as they are: `_headers`, `CNAME`, `robots.txt`, `sitemap.xml`, `security.txt`, `resume.pdf`, images |
+| `public/` | Files copied as they are: `_headers`, `robots.txt`, `sitemap.xml`, `security.txt`, `resume.pdf`, images |
 
 To change the accent colours, edit `--accent` and `--accent-2` (and their tints) in `src/styles/tokens.css`.
 
@@ -44,15 +44,21 @@ To change the accent colours, edit `--accent` and `--accent-2` (and their tints)
 - **Local progress only.** XP and achievements stay in `localStorage`. Saved data is validated when it is read, and `reset` erases it.
 - **Works without JavaScript.** The plain view is static HTML generated from the same JSON. It is also what appears if the script fails to load.
 - **Checked on every build.** `build/verify-dist.js` fails the build if the policy is relaxed, or if inline scripts, unsafe DOM calls, external assets or phone numbers appear in the output.
-- **Contact for reports.** See [`/.well-known/security.txt`](https://anirudhrebbapragada.com/.well-known/security.txt). It expires on 21 December 2027 and needs renewing before then.
+- **Automated checks.** CodeQL scans the code and workflows, and Dependabot proposes dependency updates every week.
+- **Contact for reports.** See [SECURITY.md](SECURITY.md) and [`/.well-known/security.txt`](https://anirudhrebbapragada.com/.well-known/security.txt). It expires on 21 December 2027 and needs renewing before then.
 
-**Response headers:** GitHub Pages cannot set them, so the policy is also in a `<meta>` tag. On Cloudflare, `public/_headers` sends it as a header, with `frame-ancestors 'none'` and others. A test keeps the two policies the same.
+**Response headers:** `public/_headers` sends the policy as a header, with `frame-ancestors 'none'` and others. The policy is also in a `<meta>` tag, so it applies wherever the files are served. A test keeps the two policies the same.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and deploys `dist/` to GitHub Pages.
+The site runs on Cloudflare Workers. `.github/workflows/cloudflare.yml` builds it and deploys `dist/`.
 
-The site is moving to Cloudflare. `.github/workflows/cloudflare.yml` deploys to staging or production there; see [cloudflare/README.md](cloudflare/README.md).
+- **Production** is always a manual run: **Actions > Deploy to Cloudflare > Run workflow**, on `main`, with the target `production`. Merging to `main` does not change the live site.
+- **Staging** is the same with the target `staging`. It also deploys on every push to `main` if the repository variable `CLOUDFLARE_ENABLED` is `true`.
+
+See [cloudflare/README.md](cloudflare/README.md) for setup and rollback.
+
+Security events from Cloudflare go to Wazuh. The current setup runs Wazuh in Docker on a Mac, with the Mac's own Wazuh agent reading the events; see [Read the events with a Mac agent](wazuh/README.md#read-the-events-with-a-mac-agent).
 
 Fonts: JetBrains Mono and IBM Plex Sans, both under the SIL Open Font License. Licence texts are in `public/licenses/`.
 
