@@ -7,7 +7,7 @@ const TEXT = new Set(['.html', '.js', '.css', '.txt', '.xml', '.svg', '']);
 const problems = [];
 const check = (ok, message) => { if (!ok) problems.push(message); };
 
-for (const file of ['index.html', 'CNAME', 'robots.txt', 'sitemap.xml', '.well-known/security.txt', 'images/PlaygroundImage.jpg', 'resume.pdf']) {
+for (const file of ['index.html', 'robots.txt', 'sitemap.xml', '.well-known/security.txt', 'images/PlaygroundImage.jpg', 'resume.pdf']) {
   check(existsSync(join(DIST, file)), `missing ${file}`);
 }
 

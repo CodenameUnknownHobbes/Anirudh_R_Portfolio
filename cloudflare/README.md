@@ -12,7 +12,7 @@ Cloudflare Workers serves `dist/` as static files on the Free plan. The WAF sits
 
 ## First setup
 
-Production stays on GitHub Pages until the last section.
+This is how the site was moved from GitHub Pages, in December 2026. Production stayed on Pages until the last step.
 
 ### 1. Move DNS
 
@@ -46,12 +46,15 @@ In the dashboard, check that the Free Managed Ruleset is on. Leave Bot Fight Mod
 ### 4. Move production
 
 1. Check on staging that both views and `resume.pdf` work.
-2. In Cloudflare DNS, delete the four GitHub `A` records, then straight away run **Deploy to Cloudflare** with `production`. It creates the new record and certificate. Visitors with the old address cached still reach GitHub Pages, so leave Pages running.
+2. In Cloudflare DNS, delete the four GitHub `A` records, then straight away run **Deploy to Cloudflare** with `production`. It creates the new record and certificate. Visitors with the old address cached still reached GitHub Pages, so it was left running for a day.
 3. Replace the `www` CNAME with a proxied `AAAA` record to `100::`, and add a Redirect Rule from `www` to `https://anirudhrebbapragada.com`, keeping the path.
-4. After a stable day, delete `pages.yml` and `public/CNAME` (and its entry in `build/verify-dist.js`), and turn Pages off in the repository settings.
-5. After a stable week, turn on HSTS with a one-month max-age. Leave preload off. Turn on DNSSEC and add the DS record at GoDaddy.
+4. After a stable week, turn on HSTS with a one-month max-age. Leave preload off. Turn on DNSSEC and add the DS record at GoDaddy.
 
-**To go back:** before Pages is turned off, remove the custom domain from the `anirudh-portfolio-production` Worker and put the four `A` records back as DNS only. GitHub may need time to renew its certificate.
+## Going back to an earlier version
+
+In the Cloudflare dashboard, open the `anirudh-portfolio-production` Worker, then **Deployments**, and roll back to the version you want. Then revert the change on `main`, or the next deploy brings it back.
+
+GitHub Pages is no longer a fallback. Its workflow and `CNAME` file have been removed.
 
 ## Changing WAF rules
 
